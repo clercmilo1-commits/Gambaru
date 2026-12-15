@@ -1,6 +1,6 @@
-# Gambarou
+# Planéo
 
-Espace d’organisation perso (PWA). En ligne : https://clercmilo1-commits.github.io/Gambaru/
+Espace d’organisation perso (PWA, ex-Gambarou). Démo sans compte : ajouter `?demo` à l’adresse.
 
 - `gambarou.sql` : table Supabase (déjà lancée).
-- Démo sans compte : ajouter `?demo` à l’adresse.
+- `logo.svg` : logo source.
