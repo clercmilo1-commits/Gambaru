@@ -244,9 +244,21 @@ main{padding:12px 40px 120px}
 .hist{margin-top:12px}.hist summary{cursor:pointer;margin-bottom:8px}
 .hist .row{grid-template-columns:1fr auto auto;margin-bottom:4px}
 .row.w{grid-template-columns:1fr auto auto auto}
+.wk{margin-bottom:4px}.wk summary{list-style:none;cursor:pointer}.wk summary::-webkit-details-marker{display:none}
+.wkc svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px;color:var(--tx3);transition:transform .2s}.wk[open] .wkc svg{transform:rotate(90deg)}
+@media (max-width:500px){.wkn{display:none}}
+.wkdays{display:flex;flex-direction:column;gap:3px;padding:4px 0 8px 22px}
+.row.wd{grid-template-columns:1fr auto 28px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);padding:5px 10px}
 .chart{width:100%;height:auto;display:block}
 .chart text{fill:var(--tx2);font-size:12px;font-family:inherit}
-.meals{display:grid;grid-template-columns:90px repeat(4,1fr);gap:6px;align-items:stretch}
+.meals{display:grid;grid-template-columns:90px repeat(4,1fr) 84px;gap:6px;align-items:stretch}
+.mcell{display:flex;flex-direction:column;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;overflow:hidden}
+.mcell .mc{box-shadow:none;border-radius:0;flex:1;background:transparent}
+.mk{display:flex;align-items:center;gap:4px;padding:0 8px 6px;color:var(--tx3);font-size:12px}
+.mk input{width:64px;padding:4px 6px;border-radius:8px;font-size:13px;text-align:right}
+.mt{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;background:var(--s2);color:var(--tx3)}
+.mt.on{background:color-mix(in srgb,var(--ok) 16%,var(--s1));color:var(--tx)}
+.mt b{font-size:18px}.mt small{font-size:11px;color:var(--tx3)}
 .mh{font-size:13px;color:var(--tx3);font-weight:600;text-align:center;padding:4px}
 .md{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:12px;color:var(--tx3);background:var(--s1);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
 .md b{font-size:18px;color:var(--tx2)}
@@ -254,6 +266,32 @@ main{padding:12px 40px 120px}
 .mc{background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;font-size:14px;resize:vertical;min-height:62px}
 .ptin{font-size:26px;font-weight:650;letter-spacing:-.03em;background:transparent;padding:4px 2px;border-radius:10px}
 .ul{margin:0;padding-left:20px;line-height:1.7}
+.wrap.page{max-width:900px}
+a.fcard{text-decoration:none;color:inherit}
+.chip small{color:var(--tx3);font-size:11px}
+.lmeta{display:flex;gap:8px;flex-wrap:wrap}.lmeta input[type=date]{max-width:170px}.lmeta #lL{flex:1;min-width:180px}
+.bk-list{display:flex;flex-direction:column;gap:6px}
+.bk{position:relative;border-radius:12px;padding:2px 4px}
+.bk:hover{background:color-mix(in srgb,var(--s2) 50%,transparent)}
+.bk-tools{position:absolute;right:4px;top:4px;display:flex;gap:2px;opacity:0;transition:opacity .15s;z-index:2;background:var(--s1);border-radius:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.bk:hover .bk-tools,.bk:focus-within .bk-tools{opacity:1}
+.bk-tools .iconbtn{width:28px;height:28px}.bk-tools svg{width:14px;height:14px}
+.bk-tx,.bk-hin,.bk-cap{background:transparent;padding:8px 6px;resize:none;overflow:hidden}
+.bk-tx{font-size:15px;line-height:1.6;min-height:42px}
+.bk-hin{font-size:20px;font-weight:650;letter-spacing:-.02em}
+.bk-img img{display:block;max-width:100%;max-height:560px;border-radius:12px;margin:6px auto 0;background:var(--s2);min-height:60px}
+.bk-cap{text-align:center;font-size:13px;color:var(--tx2)}
+.bk-tw{overflow-x:auto;padding:6px 0}
+.bk-tw table{border-collapse:separate;border-spacing:0;min-width:100%;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line2)}
+.bk-tw td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0;min-width:120px;vertical-align:top}
+.bk-tw td textarea{background:transparent;border-radius:0;resize:none;overflow:hidden;padding:8px 10px;font-size:14px;min-height:38px}
+.bk-tw td textarea.th{font-weight:650;background:var(--s2)}
+.bk-tb{display:flex;gap:6px;flex-wrap:wrap;padding:4px 0}.bk-tb .btn{padding:5px 10px;font-size:12px}
+.bk-add{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.bk-add label.btn{cursor:pointer}
+.bk-hint{margin:8px 0 0}
+@media (hover:none){.bk-tools{opacity:1;position:static;justify-content:flex-end;background:transparent;box-shadow:none}}
+@media (max-width:860px){.bk-hint{display:none}}
 /* ---------- Sport ---------- */
 .sp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .sp-tabs .chip{padding:9px 16px;font-size:14px;font-weight:600}
@@ -294,7 +332,7 @@ main{padding:12px 40px 120px}
 .sp-grp .pill{flex:none}
 .sp-tips{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--tx2);display:flex;flex-direction:column;gap:4px}
 .sp-tips b{color:var(--tx);font-weight:600}
-#spH .row{grid-template-columns:auto 1fr auto;cursor:pointer}
+#spH .row{grid-template-columns:auto 1fr;cursor:pointer}
 .sp-hdet{background:var(--s2);border-radius:12px;padding:8px 12px;margin:-2px 0 4px;font-size:13px;display:flex;flex-direction:column;gap:3px}
 .sp-rules p{margin:0 0 8px;font-size:13px;color:var(--tx2)}
 .sp-rules p:last-child{margin:0}
@@ -450,7 +488,7 @@ const ic=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24">${P[n]||''}</svg
 const PAGES=[
  {id:'home',name:'Accueil',icon:'home'},
  {id:'etudes',name:'Études',icon:'etudes',subs:['Cours','Devoirs','Révisions','Moyennes']},
- {id:'business',name:'Business',icon:'business',subs:['Idées','En cours','Vidéos','Outils']},
+ {id:'business',name:'Business',icon:'business',subs:['Idées','Projets','Vidéos','Outils']},
  {id:'sante',name:'Santé',icon:'sante',subs:['Sport','Nutrition','Recettes','Poids']},
  {id:'projets',name:'Projets',icon:'projets',subs:['En cours','Terminés']},
  {id:'notes',name:'Notes',icon:'notes'},
@@ -536,6 +574,7 @@ async function pull(){
 }
 function migrate(s){const d=defaultState();for(const k in d)if(s[k]===undefined)s[k]=d[k];s.theme.pages=s.theme.pages||{};
   for(const k of ['ideas','clients','fin','videos','tools'])s.biz[k]=s.biz[k]||[];for(const k of ['weights','recipes'])s.health[k]=s.health[k]||[];s.health.meals=s.health.meals||{};
+  for(const x of s.projects||[])if(x.area==='business'&&x.status==='Idée')x.status='En cours';
   if((s.v||1)<2){for(const x of [...s.templates,...s.events])if(/givre/i.test(x.name||x.title||'')&&!x.link)x.link=GIVRE_URL;s.v=2;}return s;}
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&USER&&!DEMO){if(await pull())render();}
   else if(document.visibilityState==='hidden'&&dirty){clearTimeout(syncTimer);push();}});
@@ -1156,10 +1195,11 @@ function renderSection(m,p,sub){
   const cur=sub||(subs?slug(subs[0]):'');
   const later=p.id==='progres';
   m.innerHTML=`<h1 class="ptitle">${p.name}</h1>
-    ${subs?`<nav class="subnav">${subs.map(x=>`<a href="#/${p.id}/${slug(x)}" class="${slug(x)===cur||(cur.startsWith('p-')&&x==='En cours')?'on':''}">${x}</a>`).join('')}</nav>`:''}
+    ${subs?`<nav class="subnav">${subs.map(x=>`<a href="#/${p.id}/${slug(x)}" class="${slug(x)===cur||(cur.startsWith('p-')&&x===(p.id==='business'?'Projets':'En cours'))||(cur.startsWith('a-')&&x==='Apprentissages')?'on':''}">${x}</a>`).join('')}</nav>`:''}
     <div id="sv"></div>`;
   const box=$('#sv');
   if((p.id==='projets'||p.id==='business')&&cur.startsWith('p-'))return viewProject(box,cur.slice(2));
+  if(cur.startsWith('a-')&&p.id!=='progres')return viewLearnItem(box,p,cur.slice(2));
   if(cur==='apprentissages'&&p.id!=='progres')return viewLearn(box,p);
   const fn=VIEWS[p.id+'/'+cur];
   if(fn)return fn(box);
@@ -1246,17 +1286,104 @@ const pill=(t,c)=>`<span class="pill" style="--c:${c||'var(--acc)'}">${esc(t)}</
 const clip=(t,n=140)=>{t=String(t||'');return t.length>n?t.slice(0,n)+'…':t;};
 
 /* ---------- Apprentissages (toutes les sections) ---------- */
+/* ---------- Contenu riche (texte, titres, tableaux, images) ---------- */
+const IMG_BUCKET='planeo';
+const IMG_URL={};
+function shrinkImage(file,max=1400){
+  return new Promise((ok,ko)=>{const r=new FileReader();r.onerror=ko;r.onload=()=>{const im=new Image();im.onerror=ko;im.onload=()=>{
+    const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+    c.toBlob(b=>b?ok({blob:b,url:c.toDataURL('image/jpeg',.8)}):ko(),'image/jpeg',.8);};im.src=r.result;};r.readAsDataURL(file);});
+}
+async function uploadImage(file){
+  const {blob,url}=await shrinkImage(file);
+  if(DEMO||!USER||!sb())return {data:url};
+  const path=USER.id+'/'+uid()+'.jpg';
+  const {error}=await sb().storage.from(IMG_BUCKET).upload(path,blob,{contentType:'image/jpeg',upsert:false});
+  if(error)throw error;
+  IMG_URL[path]=url;return {path};
+}
+async function fillImages(root){
+  const imgs=$$('img[data-path]',root);if(!imgs.length)return;
+  const need=[...new Set(imgs.map(i=>i.dataset.path).filter(p=>!IMG_URL[p]))];
+  if(need.length&&sb()){try{const {data}=await sb().storage.from(IMG_BUCKET).createSignedUrls(need,3600*6);(data||[]).forEach(x=>{if(x.signedUrl)IMG_URL[x.path]=x.signedUrl;});}catch(e){console.warn('img',e);}}
+  imgs.forEach(i=>{if(IMG_URL[i.dataset.path])i.src=IMG_URL[i.dataset.path];});
+}
+const autoH=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px';};
+function blocksEditor(el,owner){
+  owner.blocks=owner.blocks||[];const B=owner.blocks;
+  let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(save,500);};
+  const draw=()=>{
+    el.innerHTML=`<div class="bk-list">${B.map((b,i)=>`<div class="bk bk-${b.type}" data-i="${i}">
+      <div class="bk-tools"><button class="iconbtn" data-mv="-1" title="Monter">${ic('up')}</button><button class="iconbtn" data-mv="1" title="Descendre">${ic('down')}</button><button class="iconbtn" data-rm title="Supprimer">${ic('trash')}</button></div>
+      ${b.type==='h'?`<input class="bk-hin" value="${esc(b.text)}" placeholder="Titre">`:''}
+      ${b.type==='text'?`<textarea class="bk-tx" rows="2" placeholder="Écris ici…">${esc(b.text)}</textarea>`:''}
+      ${b.type==='img'?`<img ${b.path?`data-path="${esc(b.path)}"`:`src="${esc(b.data||'')}"`} alt=""><input class="bk-cap" value="${esc(b.cap||'')}" placeholder="Légende (facultatif)">`:''}
+      ${b.type==='table'?`<div class="bk-tw"><table>${b.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>`<td><textarea rows="1" data-r="${ri}" data-c="${ci}" class="${ri===0?'th':''}">${esc(c)}</textarea></td>`).join('')}</tr>`).join('')}</table></div>
+        <div class="bk-tb"><button class="btn" data-tr="1">${ic('plus')}Ligne</button><button class="btn" data-tc="1">${ic('plus')}Colonne</button><button class="btn" data-tr="-1">− Ligne</button><button class="btn" data-tc="-1">− Colonne</button></div>`:''}
+    </div>`).join('')||'<div class="empty">Page vide. Ajoute du texte, un titre, un tableau ou une image.</div>'}</div>
+    <div class="bk-add"><button class="btn" data-add="text">${ic('plus')}Texte</button><button class="btn" data-add="h">${ic('plus')}Titre</button><button class="btn" data-add="table">${ic('plus')}Tableau</button>
+      <label class="btn">${ic('plus')}Image<input type="file" accept="image/*" multiple hidden></label></div>
+    <p class="hint bk-hint">Astuce PC : colle une capture d’écran (Ctrl+V) directement dans la page.</p>`;
+    $$('.bk',el).forEach(n=>{const i=+n.dataset.i,b=B[i];
+      $('[data-rm]',n).onclick=()=>{const empty=(b.type==='text'||b.type==='h')&&!b.text;const go=()=>{B.splice(i,1);save();draw();};empty?go():ask('Supprimer ce bloc ?','Son contenu sera effacé.','Supprimer',go);};
+      $$('[data-mv]',n).forEach(m=>m.onclick=()=>{const j=i+(+m.dataset.mv);if(j<0||j>=B.length)return;[B[i],B[j]]=[B[j],B[i]];save();draw();});
+      const h=$('.bk-hin',n);if(h)h.oninput=()=>{b.text=h.value;later();};
+      const t=$('.bk-tx',n);if(t){autoH(t);t.oninput=()=>{b.text=t.value;autoH(t);later();};}
+      const cp=$('.bk-cap',n);if(cp)cp.oninput=()=>{b.cap=cp.value;later();};
+      $$('td textarea',n).forEach(c=>{autoH(c);c.oninput=()=>{b.rows[+c.dataset.r][+c.dataset.c]=c.value;autoH(c);later();};});
+      $$('[data-tr]',n).forEach(x=>x.onclick=()=>{if(+x.dataset.tr>0)b.rows.push(b.rows[0].map(()=>''));else if(b.rows.length>1)b.rows.pop();save();draw();});
+      $$('[data-tc]',n).forEach(x=>x.onclick=()=>{if(+x.dataset.tc>0)b.rows.forEach(r=>r.push(''));else if(b.rows[0].length>1)b.rows.forEach(r=>r.pop());save();draw();});
+    });
+    $$('[data-add]',el).forEach(x=>x.onclick=()=>{const t=x.dataset.add;
+      B.push(t==='table'?{id:uid(),type:'table',rows:[['',''],['',''],['','']]}:{id:uid(),type:t,text:''});save();draw();
+      const last=$$('.bk',el).pop();const f=last&&$('input,textarea',last);if(f)f.focus();});
+    $('.bk-add input[type=file]',el).onchange=e=>addImgs([...e.target.files]);
+    fillImages(el);
+  };
+  const addImgs=async files=>{files=files.filter(f=>/^image\//.test(f.type));if(!files.length)return;toast('Image en cours d’ajout…');
+    for(const f of files){try{const r=await uploadImage(f);B.push({id:uid(),type:'img',...r,cap:''});save();}
+      catch(e){console.warn(e);toast('Image refusée : lance le script planeo-images.sql dans Supabase');return;}}
+    draw();toast(files.length>1?'Images ajoutées':'Image ajoutée');};
+  const onPaste=e=>{if(!document.body.contains(el)){document.removeEventListener('paste',onPaste);return;}
+    const fs=[...(e.clipboardData&&e.clipboardData.files||[])].filter(f=>/^image\//.test(f.type));if(fs.length){e.preventDefault();addImgs(fs);}};
+  document.addEventListener('paste',onPaste);
+  draw();
+}
+const toBlocks=(...texts)=>texts.filter(t=>t&&String(t).trim()).map(t=>({id:uid(),type:'text',text:String(t)}));
+
+/* ---------- Apprentissages (toutes les sections) ---------- */
 const LEARN_TYPES=['Livre','Podcast','Vidéo','Article','Cours','Autre'];
 const LEARN_ICO={Livre:'📘',Podcast:'🎧',Vidéo:'🎬',Article:'📰',Cours:'🎓',Autre:'💡'};
 function viewLearn(box,p){
-  collection(box,{list:()=>S.learn,filter:x=>x.section===p.id,addLabel:'Ajouter',newItem:{section:p.id,type:'Livre',date:today()},
-    empty:['Rien pour l’instant','Note ici ce que tu apprends : livres, podcasts, vidéos…'],
-    fields:[{k:'title',label:'Titre',ph:'ex. Atomic Habits'},{k:'type',label:'Type',type:'select',options:LEARN_TYPES},
-      {k:'note',label:'Ce que j’en retiens',type:'textarea',rows:6},{k:'link',label:'Lien (facultatif)',ph:'https://…'},{k:'date',label:'Date',type:'date'}],
-    card:x=>`<div class="fhead"><span class="emo">${LEARN_ICO[x.type]||'💡'}</span><b>${esc(x.title)}</b></div>
-      <p>${esc(clip(x.note,180))||'<span class="sub">Pas encore de note</span>'}</p>
-      <div class="fmeta">${pill(x.type)}${x.date?`<span class="sub">${fmtDay(x.date)}</span>`:''}${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener" class="sub">Lien ↗</a>`:''}</div>`,
-    sort:(a,b)=>(b.date||'').localeCompare(a.date||''),rerender:()=>viewLearn(box,p)});
+  const items=S.learn.filter(x=>x.section===p.id).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0));
+  box.innerHTML=`<div class="wrap"><div class="ptool"><span class="sub">${items.length} ${items.length>1?'fiches':'fiche'}</span><button class="btn pri" data-add>${ic('plus')}Ajouter</button></div>
+    ${items.length?`<div class="cards">${items.map(x=>`<a class="fcard" href="#/${p.id}/a-${x.id}"><div class="fhead"><span class="emo">${LEARN_ICO[x.type]||'💡'}</span><b>${esc(x.title)}</b></div>
+      <div class="fmeta">${pill(x.type)}${x.date?`<span class="sub">${fmtDay(x.date)}</span>`:''}</div></a>`).join('')}</div>`
+      :'<div class="card soon"><b>Rien pour l’instant</b>Note ici ce que tu apprends : livres, podcasts, vidéos…</div>'}</div>`;
+  $('[data-add]',box).onclick=()=>editItem({title:'Nouvel apprentissage',isNew:true,item:{id:uid(),at:Date.now(),section:p.id,type:'Livre',date:today(),blocks:[]},
+    fields:[{k:'title',label:'Titre',ph:'ex. Sommeil'},{k:'type',label:'Appris dans',type:'select',options:LEARN_TYPES}],
+    onSave:x=>{S.learn.push(x);location.hash=`#/${p.id}/a-${x.id}`;}});
+}
+function viewLearnItem(box,p,id){
+  const x=S.learn.find(y=>y.id===id);if(!x){location.hash=`#/${p.id}/apprentissages`;return;}
+  if(!x.blocks){x.blocks=toBlocks(x.note);delete x.note;save();}
+  box.innerHTML=`<div class="wrap page">
+    <a class="btn" href="#/${p.id}/apprentissages">${ic('left')}Apprentissages</a>
+    <div class="card" style="margin-top:14px">
+      <input class="ptin" id="lT" value="${esc(x.title)}" placeholder="Titre">
+      <div class="chips" id="lY" style="margin:10px 0 12px">${LEARN_TYPES.map(t=>`<button class="chip ${x.type===t?'on':''}" data-v="${t}">${LEARN_ICO[t]} ${t}</button>`).join('')}</div>
+      <div class="lmeta"><input id="lD" type="date" value="${x.date||''}"><input id="lL" placeholder="Lien (facultatif)" value="${esc(x.link||'')}">${x.link?`<a class="btn" href="${esc(x.link)}" target="_blank" rel="noopener">Ouvrir ↗</a>`:''}</div>
+    </div>
+    <div class="card" style="margin-top:14px"><div id="lB"></div></div>
+    <div style="text-align:center;margin-top:18px"><button class="btn danger" id="lDel">${ic('trash')}Supprimer</button></div></div>`;
+  let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(save,500);};
+  $('#lT').oninput=e=>{x.title=e.target.value;later();};
+  $('#lD').onchange=e=>{x.date=e.target.value;save();};
+  $('#lL').onchange=e=>{let v=e.target.value.trim();if(v&&!/^https?:\/\//i.test(v))v='https://'+v;x.link=v;save();viewLearnItem(box,p,id);};
+  $$('#lY .chip').forEach(b=>b.onclick=()=>{x.type=b.dataset.v;save();$$('#lY .chip').forEach(c=>c.classList.toggle('on',c===b));});
+  blocksEditor($('#lB'),x);
+  $('#lDel').onclick=()=>ask('Supprimer cette fiche ?','Tout son contenu sera effacé.','Supprimer',()=>{S.learn=S.learn.filter(y=>y!==x);save();location.hash=`#/${p.id}/apprentissages`;});
 }
 
 /* ---------- Business ---------- */
@@ -1268,39 +1395,6 @@ VIEWS['business/idees']=function v(box){
     card:x=>`<div class="fhead"><b>${esc(x.title)}</b></div><p>${esc(clip(x.note))||''}</p><div class="fmeta">${pill(x.status,IDEA_ST[x.status])}</div>`,
     rerender:()=>v(box)});
 };
-/* ---------- Business : projets en cours (dépliables) ---------- */
-let bizOpen=new Set();
-const bizTodos=(p,box,rr)=>`<div class="todos">${(p.todos||[]).map(t=>`<div class="todo ${t.done?'done':''}" data-p="${p.id}" data-id="${t.id}"><button class="ck">${ic('check')}</button><span class="tt">${esc(t.text)}</span><button class="x">${ic('x')}</button></div>`).join('')||'<div class="empty">Ajoute les tâches de ce projet</div>'}</div>
-  <div class="addrow"><input data-tin="${p.id}" placeholder="Ajouter une tâche"><button class="addbtn" data-tadd="${p.id}">${ic('plus')}</button></div>`;
-VIEWS['business/en-cours']=function v(box){
-  const all=S.projects.filter(x=>x.area==='business');
-  const on=all.filter(x=>x.status!=='Terminé').sort((a,b)=>(b.at||0)-(a.at||0)),done=all.filter(x=>x.status==='Terminé');
-  const item=p=>{const pc=prjPct(p),o=bizOpen.has(p.id),left=(p.todos||[]).filter(t=>!t.done).length;
-    return `<div class="card bz-acc ${o?'open':''}" data-id="${p.id}">
-      <button class="bz-h"><span class="bz-chev">${ic('right')}</span><b>${esc(p.title)}</b>${pill(p.status,PRJ_ST[p.status])}<span class="bz-pc"><span class="bar"><i style="width:${pc}%"></i></span><small>${pc}%</small></span><span class="sub bz-left">${left} à faire</span></button>
-      ${o?`<div class="bz-b">
-        ${p.desc?`<p class="bz-desc">${esc(p.desc)}</p>`:''}
-        ${bizTodos(p)}
-        <div class="field" style="margin:12px 0 0"><label>Notes</label><textarea data-pn="${p.id}" rows="3" placeholder="Liens, contacts, idées…">${esc(p.notes||'')}</textarea></div>
-        <div class="bz-foot"><a class="btn" href="#/business/p-${p.id}">${ic('edit')}Ouvrir la page</a></div></div>`:''}
-    </div>`;};
-  box.innerHTML=`<div class="wrap narrow"><div class="ptool"><span class="sub">${on.length} en cours</span><button class="btn pri" data-add>${ic('plus')}Nouveau projet</button></div>
-    ${on.length?`<div class="bz-list">${on.map(item).join('')}</div>`:'<div class="card soon"><b>Aucun projet en cours</b>Ajoute par exemple « Vidéo » ou « Site web ». Clique sur un projet pour l’ouvrir et voir ses tâches.</div>'}
-    ${done.length?`<details class="hist"><summary class="sub">Terminés, ${done.length}</summary><div class="bz-list">${done.map(item).join('')}</div></details>`:''}</div>`;
-  $('[data-add]',box).onclick=()=>editItem({title:'Nouveau projet',isNew:true,item:{id:uid(),at:Date.now(),area:'business',status:'En cours',todos:[]},
-    fields:[{k:'title',label:'Nom',ph:'ex. Site web'},{k:'status',label:'État',type:'select',options:Object.keys(PRJ_ST)},{k:'desc',label:'Description',type:'textarea',ph:'Objectif, pour qui, échéance…'}],
-    onSave:x=>{S.projects.push(x);bizOpen.add(x.id);v(box);}});
-  $$('.bz-h',box).forEach(h=>h.onclick=()=>{const id=h.closest('.bz-acc').dataset.id;bizOpen.has(id)?bizOpen.delete(id):bizOpen.add(id);v(box);});
-  const P=id=>S.projects.find(x=>x.id===id);
-  $$('.todo',box).forEach(el=>{const p=P(el.dataset.p),t=p.todos.find(x=>x.id===el.dataset.id);
-    $('.ck',el).onclick=()=>{t.done=!t.done;save();v(box);};
-    $('.x',el).onclick=()=>{p.todos=p.todos.filter(x=>x!==t);save();v(box);};});
-  $$('[data-tadd]',box).forEach(b=>{const id=b.dataset.tadd,inp=$(`[data-tin="${id}"]`,box);
-    const add=()=>{const t=inp.value.trim();if(!t)return;const p=P(id);p.todos=p.todos||[];p.todos.push({id:uid(),text:t,done:false});save();v(box);$(`[data-tin="${id}"]`,box).focus();};
-    b.onclick=add;inp.onkeydown=e=>{if(e.key==='Enter')add();};});
-  $$('[data-pn]',box).forEach(t=>{let tm;t.oninput=()=>{P(t.dataset.pn).notes=t.value;clearTimeout(tm);tm=setTimeout(save,500);};});
-};
-
 /* ---------- Business : vidéos ---------- */
 const VID_SRC=u=>/instagram\.com/i.test(u)?['Insta','#e07ab8']:/tiktok\.com/i.test(u)?['TikTok','#6fd0d6']:/youtu\.?be/i.test(u)?['YouTube','#ef6f6f']:/x\.com|twitter\.com/i.test(u)?['X','#9a9a9a']:['Lien','#8aa4e6'];
 let vidQ='',vidTag='';
@@ -1349,6 +1443,7 @@ VIEWS['business/outils']=function v(box){
 };
 
 /* ---------- Santé ---------- */
+let wkOpen=new Set();
 VIEWS['sante/poids']=function v(box){
   const W=S.health.weights.slice().sort((a,b)=>a.date.localeCompare(b.date));
   const weeks={};for(const w of W){const k=ymd(monday(parse(w.date)));(weeks[k]=weeks[k]||[]).push(w.kg);}
@@ -1366,12 +1461,14 @@ VIEWS['sante/poids']=function v(box){
     ${chart?`<div class="card" style="margin-top:14px"><div class="cardhead"><h2>Moyenne par semaine</h2><span class="sub">12 dernières semaines</span></div>${chart}</div>`:''}
     <div class="card" style="margin-top:14px"><div class="cardhead"><h2>Semaines</h2></div><div class="rows">
       ${wk.slice().reverse().map((x,i,arr)=>{const prev=arr[i+1];const d=prev?x.avg-prev.avg:null;
-        return `<div class="row w"><span class="rl">Semaine du ${parse(x.k).getDate()} ${MONTHS[parse(x.k).getMonth()]}</span><span class="sub">${x.n} pesée${x.n>1?'s':''}</span>${d!==null?(Math.abs(d)<0.05?'<span class="sub">=</span>':`<span class="sub" style="color:${d<0?'var(--ok)':'var(--danger)'}">${d>0?'+':''}${d.toFixed(1)}</span>`):'<span></span>'}<b>${x.avg.toFixed(1)} kg</b></div>`;}).join('')||'<div class="empty">Entre ta première pesée</div>'}
-    </div>${W.length?`<details class="hist"><summary class="sub">Toutes les pesées</summary>${W.slice().reverse().map(x=>`<div class="row" data-d="${x.date}"><span class="rl">${fmtDay(x.date)}</span><b>${x.kg} kg</b><button class="iconbtn" data-del>${ic('x')}</button></div>`).join('')}</details>`:''}</div></div>`;
+        return `<details class="wk" ${wkOpen.has(x.k)?'open':''} data-k="${x.k}"><summary class="row w"><span class="rl"><span class="wkc">${ic('right')}</span>Semaine du ${parse(x.k).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</span><span class="sub wkn">${x.n} pesée${x.n>1?'s':''}</span>${d!==null?(Math.abs(d)<0.05?'<span class="sub">=</span>':`<span class="sub" style="color:${d<0?'var(--ok)':'var(--danger)'}">${d>0?'+':''}${d.toFixed(1)}</span>`):'<span></span>'}<b>${x.avg.toFixed(1)} kg</b></summary>
+          <div class="wkdays">${[...Array(7)].map((_,j)=>{const dd=ymd(addDays(parse(x.k),j));const w=W.find(y=>y.date===dd);return `<div class="row wd" data-d="${dd}"><span class="rl">${fmtDay(dd)}</span><b>${w?w.kg+' kg':'<span class="sub">·</span>'}</b>${w?`<button class="iconbtn" data-del title="Effacer">${ic('x')}</button>`:'<span></span>'}</div>`;}).join('')}</div></details>`;}).join('')||'<div class="empty">Entre ta première pesée</div>'}
+    </div></div></div>`;
+  $$('.wk',box).forEach(dt=>dt.ontoggle=()=>{dt.open?wkOpen.add(dt.dataset.k):wkOpen.delete(dt.dataset.k);});
   const add=()=>{const k=num($('#wK',box).value);if(!k){$('#wK',box).focus();return;}const d=$('#wD',box).value||today();
     S.health.weights=S.health.weights.filter(x=>x.date!==d);S.health.weights.push({date:d,kg:Math.round(k*10)/10});save();toast('Pesée enregistrée');v(box);};
   $('#wGo',box).onclick=add;$('#wK',box).onkeydown=e=>{if(e.key==='Enter')add();};
-  $$('.hist [data-del]',box).forEach(b=>b.onclick=()=>{const d=b.closest('.row').dataset.d;S.health.weights=S.health.weights.filter(x=>x.date!==d);save();v(box);});
+  $$('.wk [data-del]',box).forEach(b=>b.onclick=()=>{const d=b.closest('.row').dataset.d;S.health.weights=S.health.weights.filter(x=>x.date!==d);save();v(box);});
 };
 const MEALS=['Matin','Midi','Goûter','Soir'];
 let mealWeek=null;
@@ -1381,13 +1478,16 @@ VIEWS['sante/nutrition']=function v(box){
   const M=S.health.meals;
   box.innerHTML=`<div class="wrap">
     <div class="monthbar"><button class="iconbtn" data-p>${ic('left')}</button><b>${weekLabel(mealWeek)}</b><button class="iconbtn" data-n>${ic('right')}</button><button class="btn" data-c style="margin-left:8px">${ic('copy')}Copier la semaine d’avant</button></div>
-    <div class="meals"><div class="mh"></div>${MEALS.map(x=>`<div class="mh">${x}</div>`).join('')}
-    ${days.map((d,i)=>`<div class="md ${d===today()?'today':''}">${DAYS[i]} <b>${parse(d).getDate()}</b></div>${MEALS.map(meal=>`<textarea class="mc" data-d="${d}" data-m="${meal}" placeholder="${meal}" rows="2">${esc((M[d]||{})[meal]||'')}</textarea>`).join('')}`).join('')}</div>
-    <p class="hint" style="text-align:center;margin-top:12px">Écris ce que tu prévois de manger. C’est enregistré tout seul. Calories et macros : à ajouter plus tard si tu veux.</p></div>`;
+    <div class="meals"><div class="mh"></div>${MEALS.map(x=>`<div class="mh">${x}</div>`).join('')}<div class="mh">Total</div>
+    ${days.map((d,i)=>`<div class="md ${d===today()?'today':''}">${DAYS[i]} <b>${parse(d).getDate()}</b></div>${MEALS.map(meal=>`<div class="mcell"><textarea class="mc" data-d="${d}" data-m="${meal}" placeholder="${meal}" rows="2">${esc((M[d]||{})[meal]||'')}</textarea><label class="mk"><input data-d="${d}" data-k="${meal}" inputmode="numeric" placeholder="" value="${esc(((M[d]||{}).kcal||{})[meal]||'')}"><span>kcal</span></label></div>`).join('')}<div class="mt" data-tot="${d}"></div>`).join('')}</div>
+    <p class="hint" style="text-align:center;margin-top:12px">Écris ce que tu manges et, si tu le connais, le nombre de calories du repas. Le total du jour se calcule tout seul. « Copier la semaine d’avant » reprend aussi les calories.</p></div>`;
+  const tot=d=>{const k=(M[d]||{}).kcal||{};const n=MEALS.reduce((a,m)=>a+num(k[m]||0),0);const el=$(`[data-tot="${d}"]`,box);el.innerHTML=n?`<b>${Math.round(n)}</b><small>kcal</small>`:'<small>·</small>';el.classList.toggle('on',!!n);};
+  days.forEach(tot);
+  $$('.mk input',box).forEach(i=>{let tm;i.oninput=()=>{const d=i.dataset.d;M[d]=M[d]||{};M[d].kcal=M[d].kcal||{};M[d].kcal[i.dataset.k]=i.value.replace(/[^0-9]/g,'');tot(d);clearTimeout(tm);tm=setTimeout(save,500);};});
   $$('.mc',box).forEach(t=>{let tm;t.oninput=()=>{const d=t.dataset.d;M[d]=M[d]||{};M[d][t.dataset.m]=t.value;clearTimeout(tm);tm=setTimeout(save,500);};});
   $('[data-p]',box).onclick=()=>{mealWeek=addDays(mealWeek,-7);v(box);};
   $('[data-n]',box).onclick=()=>{mealWeek=addDays(mealWeek,7);v(box);};
-  $('[data-c]',box).onclick=()=>{let n=0;for(let i=0;i<7;i++){const f=ymd(addDays(mealWeek,i-7)),t=ymd(addDays(mealWeek,i));if(M[f]){M[t]={...M[f]};n++;}}save();v(box);toast(n?'Semaine copiée':'La semaine d’avant est vide');};
+  $('[data-c]',box).onclick=()=>{let n=0;for(let i=0;i<7;i++){const f=ymd(addDays(mealWeek,i-7)),t=ymd(addDays(mealWeek,i));if(M[f]){M[t]=JSON.parse(JSON.stringify(M[f]));n++;}}save();v(box);toast(n?'Semaine copiée':'La semaine d’avant est vide');};
 };
 VIEWS['sante/recettes']=function v(box){
   collection(box,{list:()=>S.health.recipes,addLabel:'Nouvelle recette',empty:['Aucune recette','Ajoute tes recettes préférées pour les retrouver vite.'],
@@ -1507,28 +1607,19 @@ VIEWS['sante/sport']=function v(box){
   if(spArchive(sp))save();
   const u=sp.unit;
   if(!sp.progs.length){
-    const milo=spIsMilo();
+    const milo=false;
     box.innerHTML=`<div class="wrap narrow"><div class="card sp-empty">
       <h2>Ton carnet de muscu</h2>
       <p class="sub">Chaque programme a ses exercices, ses séries et ses reps. Tu notes tes charges pendant la séance, Planéo te dit quand monter le poids.</p>
       <div class="sp-start">
-        ${milo?`<button class="btn pri" data-imp>${ic('copy')}Reprendre mon carnet de muscu</button>`:''}
         <button class="btn ${milo?'':'pri'}" data-tpl>${ic('star')}Partir du modèle Push Pull Jambes</button>
         <button class="btn" data-new>${ic('plus')}Créer un programme vide</button>
       </div>
-      ${milo?'<p class="hint">Reprendre ton carnet ramène tes programmes, toutes tes séances, tes charges et tes notes.</p>':''}
     </div></div>`;
     const tpl=()=>{sp.progs=JSON.parse(JSON.stringify(SP_TEMPLATE));sp.tab='push';};
     $('[data-tpl]',box).onclick=()=>{tpl();save();v(box);};
     $('[data-new]',box).onclick=()=>spProg(null,box,v);
-    const imp=$('[data-imp]',box);
-    if(imp)imp.onclick=async()=>{imp.disabled=true;imp.textContent='Import en cours…';
-      try{const r=await fetch('sport-milo.json',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
-        tpl();sp.unit=d.unit||'lb';sp.log={};
-        for(const k in d.log){const x=d.log[k];sp.log[k]={date:x.date||'',notes:x.notes||'',ex:x.ex||{},off:!!x.off,hist:x.hist||[],ai:x.ai||null};}
-        sp.imported=Date.now();spInit();spArchive(sp);save();
-        const n=sp.progs.reduce((a,p)=>a+sp.log[p.id].hist.length,0);toast(n+' séances reprises');v(box);
-      }catch(e){imp.disabled=false;imp.textContent='Réessayer';toast('Import impossible, vérifie internet');}};
+
     return;
   }
   const P=sp.progs.find(p=>p.id===sp.tab);const D=sp.log[P.id];
@@ -1616,10 +1707,10 @@ function spBilan(P,D,u,el){
 }
 function spHist(P,D,u,el,box,v){
   if(!D.hist.length){el.innerHTML='<p class="sub">Aucune pour l’instant. Ta séance du jour arrive ici demain.</p>';return;}
-  el.innerHTML=`<div class="rows">${D.hist.map(h=>`<div class="row sp-hr ${spOpen===h.date?'open':''}" data-h="${h.date}"><span class="rd">${fmtDay(h.date)}</span><span class="rl sub">${spFilled(h.ex)} séries${h.off?' · autre salle':''}${h.notes?' · '+esc(clip(h.notes,40)):''}</span><button class="iconbtn" data-hd title="Supprimer">${ic('x')}</button></div>
+  el.innerHTML=`<div class="rows">${D.hist.map(h=>`<div class="row sp-hr ${spOpen===h.date?'open':''}" data-h="${h.date}"><span class="rd">${fmtDay(h.date)}</span><span class="rl sub">${spFilled(h.ex)} séries${h.off?' · autre salle':''}${h.notes?' · '+esc(clip(h.notes,40)):''}</span></div>
     ${spOpen===h.date?`<div class="sp-hdet">${P.ex.map(e=>{const t=spSets(e,h.ex[e.id],u);return t?`<div><b>${esc(e.n)}</b> ${esc(t)}</div>`:'';}).join('')||'<div class="sub">Rien de noté.</div>'}${h.notes?`<div class="sub" style="white-space:pre-wrap">${esc(h.notes)}</div>`:''}</div>`:''}`).join('')}</div>`;
-  $$('.sp-hr',el).forEach(r=>r.onclick=e=>{if(e.target.closest('[data-hd]'))return;spOpen=spOpen===r.dataset.h?null:r.dataset.h;spHist(P,D,u,el,box,v);});
-  $$('[data-hd]',el).forEach(b=>b.onclick=()=>{const d=b.closest('.row').dataset.h;ask('Supprimer cette séance ?','Les séries de la séance du '+fmtDay(d)+' seront effacées.','Supprimer',()=>{D.hist=D.hist.filter(x=>x.date!==d);save();v(box);});});
+  $$('.sp-hr',el).forEach(r=>r.onclick=()=>{spOpen=spOpen===r.dataset.h?null:r.dataset.h;spHist(P,D,u,el,box,v);});
+
 }
 function spProg(P,box,v){
   const sp=S.sport;
@@ -1642,44 +1733,65 @@ function spExEdit(P,e,box,v){
 
 /* ---------- Projets ---------- */
 const PRJ_ST={'Idée':'#8b8b8b','En cours':'#6f8fe0','En pause':'#e0a54a','Terminé':'#4fb27a'};
-const prjPct=p=>{const t=p.todos||[];return t.length?Math.round(t.filter(x=>x.done).length/t.length*100):(p.status==='Terminé'?100:0);};
-function viewProjects(box,done){
-  collection(box,{list:()=>S.projects,filter:x=>x.area!=='business'&&(x.status==='Terminé')===done,addLabel:'Nouveau projet',newItem:{status:'En cours',todos:[]},
-    empty:done?['Aucun projet terminé','Les projets passés à « Terminé » arrivent ici.']:['Aucun projet en cours','Crée ton premier projet.'],
-    fields:[{k:'title',label:'Nom du projet',ph:'ex. Planéo'},{k:'status',label:'État',type:'select',options:Object.keys(PRJ_ST)},{k:'desc',label:'Description',type:'textarea'}],
-    card:x=>{const pc=prjPct(x);return `<div class="fhead"><b>${esc(x.title)}</b></div><p>${esc(clip(x.desc,120))}</p>
-      <div class="bar"><i style="width:${pc}%"></i></div><div class="fmeta">${pill(x.status,PRJ_ST[x.status])}<span class="sub">${(x.todos||[]).filter(t=>!t.done).length} à faire · ${pc}%</span></div>`;},
-    onOpen:x=>{location.hash=`#/projets/p-${x.id}`;},
-    rerender:()=>viewProjects(box,done)});
+const PRJ_ORDER=['En cours','En pause','Idée','Terminé'];
+const prjBiz=p=>p.area==='business';
+const prjStatuses=p=>prjBiz(p)?['En cours','En pause','Terminé']:PRJ_ORDER;
+const prjPct=p=>{const t=p.todos||[];return t.length?Math.round(t.filter(x=>x.done).length/t.length*100):0;};
+const prjHome=p=>prjBiz(p)?'#/business/projets':'#/projets/'+(p.status==='Terminé'?'termines':'en-cours');
+const prjFilter={};
+/* Liste de projets en encadrés. opts : key, area, pool (filtre de base), filters (boutons de tri), newStatus, base (préfixe des liens) */
+function viewProjects(box,o){
+  const pool=S.projects.filter(o.pool);
+  const f=prjFilter[o.key]||'Tous';
+  const items=pool.filter(x=>f==='Tous'||x.status===f).sort((a,b)=>PRJ_ORDER.indexOf(a.status)-PRJ_ORDER.indexOf(b.status)||(b.at||0)-(a.at||0));
+  const count=s=>pool.filter(x=>x.status===s).length;
+  box.innerHTML=`<div class="wrap"><div class="ptool"><div class="chips">${o.filters?['Tous',...o.filters].map(s=>`<button class="chip ${f===s?'on':''}" ${s!=='Tous'?`style="--c:${PRJ_ST[s]}"`:''} data-f="${s}">${s}<small>${s==='Tous'?pool.length:count(s)}</small></button>`).join(''):`<span class="sub">${pool.length} projet${pool.length>1?'s':''}</span>`}</div>
+      ${o.newStatus?`<button class="btn pri" data-add>${ic('plus')}Nouveau projet</button>`:''}</div>
+    ${items.length?`<div class="cards">${items.map(x=>{const pc=prjPct(x),n=(x.todos||[]).length;return `<a class="fcard" href="${o.base}${x.id}">
+      <div class="fhead"><b>${esc(x.title||'Sans titre')}</b></div>
+      ${n?`<div class="bar"><i style="width:${pc}%"></i></div>`:''}
+      <div class="fmeta">${pill(x.status,PRJ_ST[x.status])}${n?`<span class="sub">${(x.todos||[]).filter(t=>!t.done).length} à faire · ${pc}%</span>`:''}</div></a>`;}).join('')}</div>`
+      :`<div class="card soon"><b>${pool.length?'Aucun projet dans ce tri':o.empty[0]}</b>${pool.length?'Choisis un autre tri.':o.empty[1]}</div>`}</div>`;
+  $$('[data-f]',box).forEach(b=>b.onclick=()=>{prjFilter[o.key]=b.dataset.f;viewProjects(box,o);});
+  const a=$('[data-add]',box);
+  if(a)a.onclick=()=>editItem({title:'Nouveau projet',isNew:true,item:{id:uid(),at:Date.now(),area:o.area,status:o.newStatus,todos:[],blocks:[]},
+    fields:[{k:'title',label:'Nom',ph:o.area?'ex. Site web':'ex. Planéo'}],
+    onSave:x=>{if(!x.area)delete x.area;S.projects.push(x);location.hash=o.base+x.id;}});
 }
-VIEWS['projets/en-cours']=box=>viewProjects(box,false);
-VIEWS['projets/termines']=box=>viewProjects(box,true);
+VIEWS['business/projets']=box=>viewProjects(box,{key:'biz',area:'business',pool:prjBiz,filters:['En cours','En pause','Terminé'],newStatus:'En cours',base:'#/business/p-',
+  empty:['Aucun projet','Crée par exemple « Vidéo » ou « Site web ».']});
+VIEWS['projets/en-cours']=box=>viewProjects(box,{key:'gen',pool:x=>!prjBiz(x)&&x.status!=='Terminé',filters:['En cours','En pause','Idée'],newStatus:'En cours',base:'#/projets/p-',
+  empty:['Aucun projet en cours','Crée ton premier projet.']});
+VIEWS['projets/termines']=box=>viewProjects(box,{key:'done',pool:x=>!prjBiz(x)&&x.status==='Terminé',base:'#/projets/p-',
+  empty:['Aucun projet terminé','Les projets passés à « Terminé » arrivent ici.']});
 function viewProject(box,id){
-  const p=S.projects.find(x=>x.id===id);if(!p){location.hash='#/'+(String(location.hash).includes('business')?'business/en-cours':'projets');return;}
-  p.todos=p.todos||[];const pc=prjPct(p);
-  box.innerHTML=`<div class="wrap narrow">
-    ${p.area==='business'?`<a class="btn" href="#/business/en-cours">${ic('left')}Business</a>`:`<a class="btn" href="#/projets/${p.status==='Terminé'?'termines':'en-cours'}">${ic('left')}Projets</a>`}
-    <div class="card" style="margin-top:14px">
-      <input class="ptin" id="pT" value="${esc(p.title)}">
-      <div class="chips" id="pS" style="margin:10px 0 14px">${Object.keys(PRJ_ST).map(s=>`<button class="chip ${p.status===s?'on':''}" style="--c:${PRJ_ST[s]}" data-v="${s}"><span class="dot"></span>${s}</button>`).join('')}</div>
-      <div class="field"><label>Description</label><textarea id="pD" rows="4" placeholder="De quoi parle ce projet, l’objectif…">${esc(p.desc||'')}</textarea></div>
-    </div>
-    <div class="card" style="margin-top:14px"><div class="cardhead"><h2>À faire</h2><span class="sub">${pc}%</span></div><div class="bar" style="margin-bottom:12px"><i style="width:${pc}%"></i></div>
-      <div class="todos">${p.todos.map(t=>`<div class="todo ${t.done?'done':''}" data-id="${t.id}"><button class="ck">${ic('check')}</button><span class="tt">${esc(t.text)}</span><button class="x">${ic('x')}</button></div>`).join('')||'<div class="empty">Ajoute les étapes du projet</div>'}</div>
-      <div class="addrow"><input id="pIn" placeholder="Ajouter une étape"><button class="addbtn" id="pAdd">${ic('plus')}</button></div></div>
-    <div class="card" style="margin-top:14px"><div class="field" style="margin:0"><label>Notes</label><textarea id="pN" rows="6" placeholder="Idées, liens, contacts…">${esc(p.notes||'')}</textarea></div></div>
+  const p=S.projects.find(x=>x.id===id);if(!p){location.hash='#/'+(String(location.hash).includes('business')?'business/projets':'projets');return;}
+  p.todos=p.todos||[];
+  if(!p.blocks){p.blocks=toBlocks(p.desc,p.notes);delete p.desc;delete p.notes;save();}
+  if(prjBiz(p)&&p.status==='Idée'){p.status='En cours';save();}
+  const draw=()=>{const pc=prjPct(p);
+    $('#pS',box).innerHTML=prjStatuses(p).map(s=>`<button class="chip ${p.status===s?'on':''}" style="--c:${PRJ_ST[s]}" data-v="${s}"><span class="dot"></span>${s}</button>`).join('');
+    $('#pTd',box).innerHTML=`<div class="cardhead"><h2>À faire</h2><span class="sub">${pc}%</span></div><div class="bar" style="margin-bottom:12px"><i style="width:${pc}%"></i></div>
+      <div class="todos">${p.todos.map(t=>`<div class="todo ${t.done?'done':''}" data-id="${t.id}"><button class="ck">${ic('check')}</button><span class="tt">${esc(t.text)}</span><button class="x">${ic('x')}</button></div>`).join('')||'<div class="empty">Ajoute les tâches du projet</div>'}</div>
+      <div class="addrow"><input id="pIn" placeholder="Ajouter une tâche"><button class="addbtn" id="pAdd">${ic('plus')}</button></div>`;
+    $$('#pS .chip',box).forEach(b=>b.onclick=()=>{p.status=b.dataset.v;save();draw();toast(p.status==='Terminé'?'Projet rangé dans Terminés':'État : '+p.status);});
+    const add=()=>{const v=$('#pIn',box).value.trim();if(!v)return;p.todos.push({id:uid(),text:v,done:false});save();draw();$('#pIn',box).focus();};
+    $('#pAdd',box).onclick=add;$('#pIn',box).onkeydown=e=>{if(e.key==='Enter')add();};
+    $$('.todo',box).forEach(el=>{const t=p.todos.find(x=>x.id===el.dataset.id);
+      $('.ck',el).onclick=()=>{t.done=!t.done;save();draw();};
+      $('.x',el).onclick=()=>{p.todos=p.todos.filter(x=>x!==t);save();draw();};});
+  };
+  box.innerHTML=`<div class="wrap page">
+    <a class="btn" id="pBack" href="${prjHome(p)}">${ic('left')}${prjBiz(p)?'Projets business':'Projets'}</a>
+    <div class="card" style="margin-top:14px"><input class="ptin" id="pT" value="${esc(p.title)}" placeholder="Nom du projet"><div class="chips" id="pS" style="margin-top:10px"></div></div>
+    <div class="card" style="margin-top:14px" id="pTd"></div>
+    <div class="card" style="margin-top:14px"><div class="cardhead"><h2>Contenu</h2></div><div id="pB"></div></div>
     <div style="text-align:center;margin-top:18px"><button class="btn danger" id="pDel">${ic('trash')}Supprimer le projet</button></div></div>`;
-  let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(save,500);};
-  $('#pT').oninput=()=>{p.title=$('#pT').value;later();};
-  $('#pD').oninput=()=>{p.desc=$('#pD').value;later();};
-  $('#pN').oninput=()=>{p.notes=$('#pN').value;later();};
-  $$('#pS .chip').forEach(b=>b.onclick=()=>{p.status=b.dataset.v;save();viewProject(box,id);});
-  const add=()=>{const v=$('#pIn').value.trim();if(!v)return;p.todos.push({id:uid(),text:v,done:false});save();viewProject(box,id);$('#pIn').focus();};
-  $('#pAdd').onclick=add;$('#pIn').onkeydown=e=>{if(e.key==='Enter')add();};
-  $$('.todo',box).forEach(el=>{const t=p.todos.find(x=>x.id===el.dataset.id);
-    $('.ck',el).onclick=()=>{t.done=!t.done;save();viewProject(box,id);};
-    $('.x',el).onclick=()=>{p.todos=p.todos.filter(x=>x!==t);save();viewProject(box,id);};});
-  $('#pDel').onclick=()=>ask('Supprimer le projet ?','Le projet et ses étapes seront effacés.','Supprimer',()=>{S.projects=S.projects.filter(x=>x!==p);save();location.hash=p.area==='business'?'#/business/en-cours':'#/projets';});
+  draw();
+  let tm;$('#pT',box).oninput=e=>{p.title=e.target.value;clearTimeout(tm);tm=setTimeout(save,500);};
+  $('#pBack',box).onclick=()=>{$('#pBack',box).href=prjHome(p);};
+  blocksEditor($('#pB',box),p);
+  $('#pDel',box).onclick=()=>ask('Supprimer le projet ?','Le projet, ses tâches et son contenu seront effacés.','Supprimer',()=>{S.projects=S.projects.filter(x=>x!==p);save();location.hash=prjHome(p);});
 }
 
 window.addEventListener('resize',(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(()=>{if(S&&(route==='home'||route==='plan'))refreshCal();},250);};})());
