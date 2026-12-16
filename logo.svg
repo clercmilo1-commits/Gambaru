@@ -1,63 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6efff"/><stop offset="1" stop-color="#cfe0ff"/></linearGradient>
-    <radialGradient id="sea" cx="0.38" cy="0.32" r="0.8"><stop offset="0" stop-color="#9fe0ff"/><stop offset="0.7" stop-color="#4fb3ec"/><stop offset="1" stop-color="#3596d6"/></radialGradient>
-    <clipPath id="ball"><circle cx="256" cy="236" r="150"/></clipPath>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <!-- petites étoiles -->
-  <g fill="#ffffff"><circle cx="78" cy="92" r="7"/><circle cx="440" cy="120" r="5"/><circle cx="420" cy="70" r="3.5"/><circle cx="96" cy="170" r="4"/></g>
-  <!-- ombre -->
-  <ellipse cx="256" cy="452" rx="120" ry="16" fill="#9fb6e6" opacity=".55"/>
-  <!-- bras -->
-  <g fill="none" stroke="#2a5d86" stroke-width="10" stroke-linecap="round">
-    <path d="M150 318 Q150 330 160 338"/>
-    <path d="M388 296 Q420 318 404 350"/>
-  </g>
-  <!-- planète -->
-  <circle cx="256" cy="236" r="150" fill="url(#sea)"/>
-  <g clip-path="url(#ball)" fill="#7fd68a">
-    <path d="M120 150 C150 110 205 112 222 140 C238 166 210 182 214 205 C218 228 182 240 160 226 C138 212 150 196 128 188 C110 180 108 166 120 150Z"/>
-    <path d="M290 100 C330 92 372 112 384 150 C392 176 366 182 352 172 C336 160 318 176 300 164 C282 152 270 110 290 100Z"/>
-    <path d="M300 300 C330 284 372 292 392 318 C400 340 380 380 340 392 C310 398 290 372 286 346 C282 322 284 308 300 300Z"/>
-    <path d="M150 330 C168 318 196 328 200 348 C204 366 180 378 162 370 C146 362 138 342 150 330Z"/>
-  </g>
-  <g clip-path="url(#ball)" fill="#5fbf73" opacity=".55">
-    <circle cx="170" cy="160" r="12"/><circle cx="340" cy="132" r="10"/><circle cx="350" cy="340" r="14"/>
-  </g>
-  <!-- reflet -->
-  <ellipse cx="200" cy="140" rx="44" ry="22" fill="#fff" opacity=".35" transform="rotate(-25 200 140)"/>
-  <circle cx="256" cy="236" r="150" fill="none" stroke="#2a5d86" stroke-width="9"/>
-  <!-- visage -->
-  <g>
-    <ellipse cx="214" cy="232" rx="17" ry="22" fill="#1d2f45"/>
-    <ellipse cx="298" cy="232" rx="17" ry="22" fill="#1d2f45"/>
-    <circle cx="220" cy="223" r="6.5" fill="#fff"/><circle cx="304" cy="223" r="6.5" fill="#fff"/>
-    <circle cx="209" cy="241" r="3" fill="#fff" opacity=".8"/><circle cx="293" cy="241" r="3" fill="#fff" opacity=".8"/>
-    <ellipse cx="182" cy="268" rx="17" ry="10" fill="#ff8fab" opacity=".7"/>
-    <ellipse cx="330" cy="268" rx="17" ry="10" fill="#ff8fab" opacity=".7"/>
-    <path d="M232 268 Q256 296 280 268" fill="#1d2f45"/>
-    <path d="M244 280 Q256 288 268 280 Q262 290 256 290 Q250 290 244 280Z" fill="#ff7a8a"/>
-  </g>
-  <!-- carnet (main gauche) -->
-  <g transform="rotate(-12 120 380)">
-    <rect x="62" y="318" width="112" height="132" rx="12" fill="#ffffff" stroke="#2a5d86" stroke-width="7"/>
-    <line x1="84" y1="318" x2="84" y2="450" stroke="#ff9aa8" stroke-width="4"/>
-    <g stroke="#9cc3ea" stroke-width="5" stroke-linecap="round">
-      <line x1="96" y1="350" x2="156" y2="350"/><line x1="96" y1="372" x2="150" y2="372"/>
-      <line x1="96" y1="394" x2="158" y2="394"/><line x1="96" y1="416" x2="140" y2="416"/>
-    </g>
-    <g fill="#2a5d86"><circle cx="76" cy="316" r="5"/><circle cx="104" cy="316" r="5"/><circle cx="132" cy="316" r="5"/><circle cx="160" cy="316" r="5"/></g>
-  </g>
-  <circle cx="166" cy="344" r="19" fill="#4fb3ec" stroke="#2a5d86" stroke-width="7"/>
-  <!-- crayon (main droite) -->
-  <g transform="rotate(32 404 360)">
-    <rect x="390" y="262" width="30" height="20" rx="6" fill="#ff9ab0" stroke="#2a5d86" stroke-width="6"/>
-    <rect x="390" y="282" width="30" height="10" fill="#c9cfd8" stroke="#2a5d86" stroke-width="6"/>
-    <rect x="390" y="292" width="30" height="96" fill="#ffd23f" stroke="#2a5d86" stroke-width="6"/>
-    <line x1="405" y1="296" x2="405" y2="384" stroke="#f0b400" stroke-width="5"/>
-    <path d="M390 388 L420 388 L405 422 Z" fill="#f3d3a6" stroke="#2a5d86" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M399 410 L411 410 L405 422 Z" fill="#2a5d86"/>
-  </g>
-  <circle cx="404" cy="352" r="19" fill="#4fb3ec" stroke="#2a5d86" stroke-width="7"/>
-</svg>
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b4430"/><stop offset="1" stop-color="#3f281b"/></linearGradient><linearGradient id="bc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fbf5a"/><stop offset=".5" stop-color="#8fdc6f"/><stop offset="1" stop-color="#4aa54d"/></linearGradient></defs>
+<rect width="512" height="512" rx="116" fill="url(#gc)"/>
+<g transform="rotate(-8 256 256)">
+<rect x="222" y="300" width="68" height="120" rx="20" fill="url(#bc)"/>
+<rect x="222" y="196" width="68" height="98" rx="20" fill="url(#bc)"/>
+<rect x="222" y="112" width="68" height="78" rx="20" fill="url(#bc)"/>
+<rect x="214" y="288" width="84" height="16" rx="8" fill="#3d8f43"/>
+<rect x="214" y="184" width="84" height="16" rx="8" fill="#3d8f43"/>
+<path d="M290 200c40-34 86-44 130-30-30 38-78 50-130 30z" fill="#8fdc6f"/>
+<path d="M222 300c-40-26-84-30-122-12 32 32 78 38 122 12z" fill="#6fcf62"/>
+</g></svg>
