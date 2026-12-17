@@ -609,7 +609,11 @@ function linkTargets(){const out=[];for(const p of PAGES){out.push({v:'#/'+p.id,
   out.push({v:GIVRE_URL,l:'Givre'});return out;}
 function linkLabel(v){if(!v)return '';const t=linkTargets().find(x=>x.v===v);return t?t.l:v.replace(/^https?:\/\//,'').slice(0,40);}
 function openLink(v){if(!v)return;v=String(v).trim();if(v.startsWith('#/projets'))v='#/perso/'+(v.split('/')[2]&&v.split('/')[2].startsWith('p-')?v.split('/')[2]:'projets');
-  if(v.startsWith('#')){location.hash=v;return;}if(!/^https?:\/\//i.test(v))v='https://'+v;window.open(v,'_blank','noopener');}
+  if(v.startsWith('#')){location.hash=v;return;}if(!/^https?:\/\//i.test(v))v='https://'+v;
+  /* Sur iPhone, un lien ne peut pas ouvrir une appli installée sur l'écran d'accueil : il ouvrirait Givre dans le navigateur, avec un compte vide. */
+  if(/\/givre\/?/i.test(v)&&isIOS()){modal(`<h2>Ouvre Givre depuis ton écran d’accueil</h2><p class="hint" style="font-size:15px">Sur iPhone, un lien ne peut pas ouvrir l’appli Givre installée. Il ouvrirait Givre dans le navigateur, avec un compte vide séparé de ton vrai compte.</p><div class="mfoot"><span class="sp"></span><button class="btn pri" data-x>Compris</button></div>`,(m,close)=>{$('[data-x]',m).onclick=close;});return;}
+  window.open(v,'_blank','noopener');}
+const isIOS=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 PAGES.forEach(p=>PAGE_NAMES[p.id]=p.name);
 
 /* ---------- Couleurs ---------- */
