@@ -138,7 +138,11 @@ main{padding:12px 40px 120px}
 .ex-ch{margin-top:6px}.ex-ch .chip{padding:3px 9px;font-size:12px}
 .ex-past{margin-top:16px}.ex-past summary{cursor:pointer;padding:6px 2px}
 .ex-past .dot{width:8px;height:8px;border-radius:99px;flex:none}
-.todo.rev .tt{color:inherit;text-decoration:none}.todo.rev .tt small{display:block;font-size:12px;margin-top:1px}.todo.rev{box-shadow:inset 3px 0 0 var(--c)}
+.todo.rev .tt{color:inherit;text-decoration:none}.todo.rev .tt small,.todo.hw .tt small{display:block;font-size:12px;margin-top:1px}
+.todo.hw{box-shadow:inset 3px 0 0 var(--c)}.todo.hw .tt{cursor:pointer}
+.hw-sub{font-weight:600;color:var(--c)}
+.hw-g{margin-bottom:14px}
+.tag.hot{background:color-mix(in srgb,#e06a6a 25%,var(--s1));color:var(--tx)}.todo.rev{box-shadow:inset 3px 0 0 var(--c)}
 .rc-nav{display:flex;align-items:center;gap:8px}.rc-nav b{min-width:130px;text-align:center;text-transform:capitalize;font-weight:600}
 .rc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .rc-h{font-size:12px;color:var(--tx3);text-align:center;padding:4px 0}
@@ -633,6 +637,7 @@ function defaultState(prenom,city){
     quoteEvery:5,
     todos:[],
     exams:[],
+    homework:[],
     cats,
     templates:[
       {id:uid(),name:'Sport',dur:90,cat:'sport'},
@@ -653,7 +658,7 @@ function loadLocal(){try{return JSON.parse(localStorage.getItem(lsKey())||'null'
 function queueSync(){if(!SB||!USER)return;clearTimeout(syncTimer);syncTimer=setTimeout(push,1200);}
 let pulledOk=false, syncErr='', lastSync=0;
 const errMsg=e=>String((e&&(e.message||e.error_description||e.msg))||e||'erreur inconnue').slice(0,160);
-const hasContent=x=>!!x&&((x.health&&x.health.weights&&x.health.weights.length)||(x.projects&&x.projects.length)||(x.todos&&x.todos.length)||(x.events&&x.events.length)||(x.notes&&x.notes.length)||(x.learn&&x.learn.length)||(x.goals&&x.goals.length)||(x.exams&&x.exams.length)||(x.sport&&x.sport.progs&&x.sport.progs.length));
+const hasContent=x=>!!x&&((x.health&&x.health.weights&&x.health.weights.length)||(x.projects&&x.projects.length)||(x.todos&&x.todos.length)||(x.events&&x.events.length)||(x.notes&&x.notes.length)||(x.learn&&x.learn.length)||(x.goals&&x.goals.length)||(x.exams&&x.exams.length)||(x.homework&&x.homework.length)||(x.sport&&x.sport.progs&&x.sport.progs.length));
 const bkKey=()=>'gb-backup-'+(USER?USER.id:'demo');
 function backupLocal(){if(hasContent(S))try{localStorage.setItem(bkKey(),JSON.stringify({at:Date.now(),S}));}catch(e){}}
 async function push(){
@@ -1055,7 +1060,8 @@ function renderTodos(){
   exCheck();
   const list=S.todos.filter(x=>x.date===t||(x.date<t&&!x.done)).sort((a,b)=>(a.done-b.done)||(a.order||0)-(b.order||0));
   const revs=[];for(const e of exUpcoming())for(const x of e.sessions||[])if(x.date===t)revs.push({e,x});
-  const all=list.length+revs.length,done=list.filter(x=>x.done).length+revs.filter(r=>r.x.done).length, pct=all?Math.round(done/all*100):0;
+  const hws=(S.homework||[]).filter(h=>h.done?h.doneDay===t:(h.doDate||h.due)<=t).sort((a,b)=>a.due.localeCompare(b.due));
+  const all=list.length+revs.length+hws.length,done=list.filter(x=>x.done).length+revs.filter(r=>r.x.done).length+hws.filter(h=>h.done).length, pct=all?Math.round(done/all*100):0;
   const C=2*Math.PI*19;
   box.innerHTML=`
     <div class="cardhead"><div><h2>Aujourd’hui</h2><div class="sub">${all?`${done} sur ${all}`:'Rien de prévu'}</div></div>
@@ -1065,13 +1071,14 @@ function renderTodos(){
       <span class="tt">${esc(x.text)}</span>${x.date<t?'<span class="tag">reportée</span>':''}
       <button class="x" aria-label="Supprimer">${ic('x')}</button></div>`).join('')}${revs.map(({e,x})=>`<div class="todo rev ${x.done?'done':''}" data-rev="${e.id}|${x.id}" style="--c:${exColor(e.subject)}">
       <button class="ck" aria-label="Cocher">${ic('check')}</button>
-      <a class="tt" href="#/etudes/r-${e.id}">Réviser ${esc(e.subject)} <small class="sub">${EX_KIND[x.kind].t} · ${x.dur} min</small></a><span class="tag">${exWhen(e.date)==='demain'?'examen demain':'examen '+exWhen(e.date)}</span></div>`).join('')}${all?'':'<div class="empty">Ajoute ta première tâche du jour</div>'}</div>
+      <a class="tt" href="#/etudes/r-${e.id}">Réviser ${esc(e.subject)} <small class="sub">${EX_KIND[x.kind].t} · ${x.dur} min</small></a><span class="tag">${exWhen(e.date)==='demain'?'examen demain':'examen '+exWhen(e.date)}</span></div>`).join('')}${hws.map(hwRow).join('')}${all?'':'<div class="empty">Ajoute ta première tâche du jour</div>'}</div>
     <div class="addrow"><input id="tdIn" placeholder="Ajouter une tâche" enterkeyhint="done"><button class="addbtn" id="tdAdd" aria-label="Ajouter">${ic('plus')}</button></div>`;
   const add=()=>{const v=$('#tdIn').value.trim();if(!v)return;S.todos.push({id:uid(),text:v,date:t,done:false,order:Date.now()});save();renderTodos();$('#tdIn').focus();};
   $('#tdAdd').onclick=add;$('#tdIn').onkeydown=e=>{if(e.key==='Enter')add();};
   $$('.todo.rev',box).forEach(el=>{const [eid,sid]=el.dataset.rev.split('|');const e=S.exams.find(x=>x.id===eid),x=e&&e.sessions.find(y=>y.id===sid);if(!x)return;
     $('.ck',el).onclick=()=>{x.done=!x.done;if(x.done)x.doneAt=Date.now();save();el.classList.toggle('done',x.done);el.classList.add('pop');if(navigator.vibrate&&x.done)navigator.vibrate(15);setTimeout(renderTodos,380);};});
-  $$('.todo:not(.rev)',box).forEach(el=>{const it=S.todos.find(x=>x.id===el.dataset.id);
+  $$('.todo.hw',box).forEach(el=>{const h=S.homework.find(x=>x.id===el.dataset.hw);if(!h)return;$('.ck',el).onclick=()=>hwToggle(h,el,renderTodos);$('.tt',el).onclick=()=>hwEdit(h);});
+  $$('.todo:not(.rev):not(.hw)',box).forEach(el=>{const it=S.todos.find(x=>x.id===el.dataset.id);
     $('.ck',el).onclick=()=>{it.done=!it.done;if(it.done){it.doneAt=Date.now();if(it.date<t)it.date=t;}save();
       el.classList.toggle('done',it.done);el.classList.add('pop');if(navigator.vibrate&&it.done)navigator.vibrate(15);setTimeout(renderTodos,380);};
     $('.x',el).onclick=()=>{S.todos=S.todos.filter(x=>x!==it);save();renderTodos();};
@@ -2176,6 +2183,36 @@ function viewExam(box,id){
   $('#xD',box).onchange=ev=>{if(!ev.target.value)return;e.date=ev.target.value;if(e.date>=today())replan();else{save();draw();}};
   $('#xDel',box).onclick=()=>ask('Supprimer l’examen ?','L’examen et son planning seront effacés.','Supprimer',()=>{S.exams=S.exams.filter(x=>x!==e);save();location.hash='#/etudes/revisions';});
 }
+
+/* ---------- Études › Devoirs ---------- */
+function hwEdit(h){
+  const isNew=!h;const subs=[...new Set([...(S.exams||[]),...(S.homework||[])].map(x=>x.subject).filter(Boolean))];
+  const t=today(),tm=ymd(addDays(new Date(),1));
+  editItem({title:isNew?'Nouveau devoir':'Devoir',isNew,item:h?{...h}:{id:uid(),at:Date.now(),due:tm,doDate:t,done:false,notes:''},
+    fields:[{k:'subject',label:'Matière',ph:subs.length?'ex. '+subs.slice(0,3).join(', '):'ex. Maths'},{k:'title',label:'Quoi faire',ph:'ex. Exercices 4 à 12 p. 58'},
+      {k:'due',label:'À rendre le',type:'date'},{k:'doDate',label:'Je le fais le',type:'date'},{k:'notes',label:'Notes',type:'textarea',rows:3}],
+    onSave:x=>{if(!x.due)x.due=tm;if(!x.doDate)x.doDate=x.due>t?ymd(addDays(parse(x.due),-1)):x.due;if(x.doDate>x.due)x.doDate=x.due;
+      const i=S.homework.findIndex(y=>y.id===x.id);if(i>=0)S.homework[i]=x;else S.homework.push(x);render();},
+    onDelete:x=>{S.homework=S.homework.filter(y=>y.id!==x.id);render();}});
+}
+function hwToggle(h,el,after){h.done=!h.done;h.doneAt=h.done?Date.now():0;h.doneDay=h.done?today():'';save();
+  el.classList.toggle('done',h.done);el.classList.add('pop');if(navigator.vibrate&&h.done)navigator.vibrate(15);setTimeout(after,380);}
+const hwRow=h=>{const n=daysTo(h.due);return `<div class="todo hw ${h.done?'done':''}" data-hw="${h.id}" style="--c:${exColor(h.subject)}">
+  <button class="ck" aria-label="Cocher">${ic('check')}</button>
+  <span class="tt"><span class="hw-sub">${esc(h.subject)}</span> ${esc(h.title||'')}<small class="sub">pour ${n===0?'aujourd’hui':n===1?'demain':fmtDay(h.due)}${h.doDate&&!h.done?` · à faire ${h.doDate===today()?'aujourd’hui':h.doDate<today()?'depuis '+fmtDay(h.doDate):fmtDay(h.doDate)}`:''}</small></span>
+  ${!h.done&&n<0?'<span class="tag hot">en retard</span>':''}</div>`;};
+VIEWS['etudes/devoirs']=function v(box){
+  const t=today(),wk=ymd(addDays(new Date(),7)),L=S.homework||[];
+  const open=L.filter(h=>!h.done).sort((a,b)=>a.due.localeCompare(b.due)||(a.doDate||'').localeCompare(b.doDate||''));
+  const G=[['En retard',open.filter(h=>h.due<t)],['Cette semaine',open.filter(h=>h.due>=t&&h.due<=wk)],['Plus tard',open.filter(h=>h.due>wk)]].filter(g=>g[1].length);
+  const done=L.filter(h=>h.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
+  box.innerHTML=`<div class="wrap"><div class="ptool"><span class="sub">${open.length?`${open.length} devoir${open.length>1?'s':''} à faire`:''}</span><button class="btn pri" data-add>${ic('plus')}Nouveau devoir</button></div>
+    ${G.length?G.map(([n,l])=>`<div class="card hw-g"><div class="cardhead"><h2>${n}</h2><span class="sub">${l.length}</span></div><div class="todos">${l.map(hwRow).join('')}</div></div>`).join('')
+      :`<div class="card soon"><b>Aucun devoir à faire</b>Ajoute un devoir, choisis le jour où tu veux le faire, il apparaîtra ce jour-là dans tes to-do.</div>`}
+    ${done.length?`<details class="ex-past"><summary class="sub">${done.length} devoir${done.length>1?'s':''} fait${done.length>1?'s':''}</summary><div class="todos" style="margin-top:8px">${done.slice(0,40).map(hwRow).join('')}</div></details>`:''}</div>`;
+  $('[data-add]',box).onclick=()=>hwEdit(null);
+  $$('.todo.hw',box).forEach(el=>{const h=L.find(x=>x.id===el.dataset.hw);$('.ck',el).onclick=()=>hwToggle(h,el,()=>v(box));$('.tt',el).onclick=()=>hwEdit(h);});
+};
 
 function ringSVG(pc,size){const r=size/2-7,C=2*Math.PI*r;return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" style="transform:rotate(-90deg)"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--s3)" stroke-width="9"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--ok)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc/100)}" style="transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1)"/></svg>`;}
 
