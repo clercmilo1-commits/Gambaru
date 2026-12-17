@@ -92,17 +92,17 @@ main{padding:12px 40px 120px}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:600}
 .todos{display:flex;flex-direction:column;gap:6px}
 .todo{display:flex;align-items:center;gap:10px;background:var(--s2);border-radius:14px;padding:10px 12px;transition:opacity .2s}
-.todo .ck{width:22px;height:22px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--tx3);display:grid;place-items:center;flex:none;transition:all .2s}
-.todo .ck svg{width:14px;height:14px;stroke:#fff;stroke-width:3;opacity:0;transform:scale(.4);transition:all .25s cubic-bezier(.3,1.6,.5,1)}
-.todo.done .ck{background:var(--ok);box-shadow:none}
-.todo.done .ck svg{opacity:1;transform:scale(1)}
+.todo .ck,.ex-s .ck{width:22px;height:22px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--tx3);display:grid;place-items:center;flex:none;transition:all .2s}
+.todo .ck svg,.ex-s .ck svg{width:14px;height:14px;stroke:#fff;stroke-width:3;opacity:0;transform:scale(.4);transition:all .25s cubic-bezier(.3,1.6,.5,1)}
+.todo.done .ck,.ex-s.done .ck{background:var(--ok);box-shadow:none}
+.todo.done .ck svg,.ex-s.done .ck svg{opacity:1;transform:scale(1)}
 .todo.done .tt{color:var(--tx3);text-decoration:line-through}
 .todo .tt{flex:1;min-width:0;word-break:break-word}
 .todo .tag{font-size:11px;color:var(--tx3);background:var(--s3);padding:2px 7px;border-radius:999px}
 .todo .x{opacity:0;color:var(--tx3);width:24px;height:24px;display:grid;place-items:center;border-radius:8px}
 .todo:hover .x{opacity:1}
 .todo .x:hover{color:var(--danger)}
-.todo.pop .ck{animation:pop .35s}
+.todo.pop .ck,.ex-s.pop .ck{animation:pop .35s}
 @keyframes pop{50%{transform:scale(1.25)}}
 .addrow{display:flex;gap:8px;margin-top:10px}
 .addrow input{border-radius:14px}
@@ -122,6 +122,34 @@ main{padding:12px 40px 120px}
 [data-theme="clair"] .cal .dname.today b,[data-theme="creme"] .cal .dname.today b{color:#fff}
 .cal .scroll{overflow-y:auto;position:relative;border-radius:14px}
 .cal .scroll.fit{overflow:hidden}
+.fcard.ex-card{box-shadow:inset 3px 0 0 var(--c),inset 0 0 0 1px var(--line)}
+.ex-cd{font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--s2);color:var(--tx2);white-space:nowrap}
+.ex-cd.hot{background:color-mix(in srgb,#e06a6a 22%,var(--s1));color:var(--tx)}
+.ex-big{font-size:26px;font-weight:650;letter-spacing:-.01em}
+.ex-ti{background:transparent;padding:4px 0;font-size:15px;color:var(--tx2)}
+.ex-two{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:14px;align-items:start}
+.ex-sess{display:flex;flex-direction:column;gap:8px}
+.ex-s{display:flex;gap:12px;padding:12px;border-radius:16px;background:var(--s2);align-items:flex-start;transition:opacity .2s}
+.ex-s.today{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.ex-s.done{opacity:.55}.ex-s.done b{text-decoration:line-through}
+.ex-s .ck{flex:none;margin-top:2px}
+.ex-sb{flex:1;min-width:0}.ex-st{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ex-sb p{margin:6px 0 0;font-size:14px;color:var(--tx2);line-height:1.45}
+.ex-ch{margin-top:6px}.ex-ch .chip{padding:3px 9px;font-size:12px}
+.ex-past{margin-top:16px}.ex-past summary{cursor:pointer;padding:6px 2px}
+.ex-past .dot{width:8px;height:8px;border-radius:99px;flex:none}
+.todo.rev .tt{color:inherit;text-decoration:none}.todo.rev .tt small{display:block;font-size:12px;margin-top:1px}.todo.rev{box-shadow:inset 3px 0 0 var(--c)}
+.rc-nav{display:flex;align-items:center;gap:8px}.rc-nav b{min-width:130px;text-align:center;text-transform:capitalize;font-weight:600}
+.rc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.rc-h{font-size:12px;color:var(--tx3);text-align:center;padding:4px 0}
+.rc-d{min-height:74px;border-radius:12px;background:var(--s2);padding:5px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.rc-d.out{opacity:.35}.rc-d.today{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.rc-n{font-size:12px;color:var(--tx3)}
+.rc-s,.rc-ex{display:block;font-size:11px;line-height:1.3;padding:2px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tx);text-decoration:none}
+.rc-s{background:color-mix(in srgb,var(--c,var(--acc)) 25%,var(--s1))}.rc-s.done{opacity:.5;text-decoration:line-through}
+.rc-ex{background:var(--c,#e06a6a);color:#fff;font-weight:600}
+.rc-leg{display:flex;gap:16px;margin-top:10px}.rc-leg span{display:flex;align-items:center;gap:6px}.rc-leg i{width:14px;height:10px;padding:0;border-radius:3px;--c:var(--acc)}
+@media(max-width:860px){.ex-two{grid-template-columns:1fr}.rc-d{min-height:52px;padding:3px}.rc-s,.rc-ex{font-size:0;height:6px;padding:0}.rc-leg i{height:6px}}
 #shBar{float:right;margin-top:4px}
 .shbar{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:8px 14px;border-radius:999px;background:var(--s2);color:var(--tx2);border:0;cursor:pointer}
 .shbar:hover{color:var(--tx)}
@@ -604,6 +632,7 @@ function defaultState(prenom,city){
     quotes:['Concentre-toi sur ce que tu peux contrôler.','Fais-le même sans motivation.','Une petite victoire aujourd’hui vaut mieux qu’un grand plan demain.','La discipline, c’est choisir ce que tu veux le plus plutôt que ce que tu veux maintenant.','Range ton téléphone et commence.'],
     quoteEvery:5,
     todos:[],
+    exams:[],
     cats,
     templates:[
       {id:uid(),name:'Sport',dur:90,cat:'sport'},
@@ -624,7 +653,7 @@ function loadLocal(){try{return JSON.parse(localStorage.getItem(lsKey())||'null'
 function queueSync(){if(!SB||!USER)return;clearTimeout(syncTimer);syncTimer=setTimeout(push,1200);}
 let pulledOk=false, syncErr='', lastSync=0;
 const errMsg=e=>String((e&&(e.message||e.error_description||e.msg))||e||'erreur inconnue').slice(0,160);
-const hasContent=x=>!!x&&((x.health&&x.health.weights&&x.health.weights.length)||(x.projects&&x.projects.length)||(x.todos&&x.todos.length)||(x.events&&x.events.length)||(x.notes&&x.notes.length)||(x.learn&&x.learn.length)||(x.goals&&x.goals.length)||(x.sport&&x.sport.progs&&x.sport.progs.length));
+const hasContent=x=>!!x&&((x.health&&x.health.weights&&x.health.weights.length)||(x.projects&&x.projects.length)||(x.todos&&x.todos.length)||(x.events&&x.events.length)||(x.notes&&x.notes.length)||(x.learn&&x.learn.length)||(x.goals&&x.goals.length)||(x.exams&&x.exams.length)||(x.sport&&x.sport.progs&&x.sport.progs.length));
 const bkKey=()=>'gb-backup-'+(USER?USER.id:'demo');
 function backupLocal(){if(hasContent(S))try{localStorage.setItem(bkKey(),JSON.stringify({at:Date.now(),S}));}catch(e){}}
 async function push(){
@@ -1023,20 +1052,26 @@ function renderTodos(){
   const box=$('#todoCard');if(!box)return;
   const t=today();
   // Tâches du jour + tâches pas faites des jours d'avant (elles restent jusqu'à ce qu'on les coche)
+  exCheck();
   const list=S.todos.filter(x=>x.date===t||(x.date<t&&!x.done)).sort((a,b)=>(a.done-b.done)||(a.order||0)-(b.order||0));
-  const done=list.filter(x=>x.done).length, pct=list.length?Math.round(done/list.length*100):0;
+  const revs=[];for(const e of exUpcoming())for(const x of e.sessions||[])if(x.date===t)revs.push({e,x});
+  const all=list.length+revs.length,done=list.filter(x=>x.done).length+revs.filter(r=>r.x.done).length, pct=all?Math.round(done/all*100):0;
   const C=2*Math.PI*19;
   box.innerHTML=`
-    <div class="cardhead"><div><h2>Aujourd’hui</h2><div class="sub">${list.length?`${done} sur ${list.length}`:'Rien de prévu'}</div></div>
+    <div class="cardhead"><div><h2>Aujourd’hui</h2><div class="sub">${all?`${done} sur ${all}`:'Rien de prévu'}</div></div>
       <div class="ring"><svg viewBox="0 0 46 46"><circle class="bgc" cx="23" cy="23" r="19"/><circle class="fg" cx="23" cy="23" r="19" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/></svg><b>${pct}%</b></div></div>
     <div class="todos">${list.map(x=>`<div class="todo ${x.done?'done':''}" data-id="${x.id}">
       <button class="ck" aria-label="Cocher">${ic('check')}</button>
       <span class="tt">${esc(x.text)}</span>${x.date<t?'<span class="tag">reportée</span>':''}
-      <button class="x" aria-label="Supprimer">${ic('x')}</button></div>`).join('')||'<div class="empty">Ajoute ta première tâche du jour</div>'}</div>
+      <button class="x" aria-label="Supprimer">${ic('x')}</button></div>`).join('')}${revs.map(({e,x})=>`<div class="todo rev ${x.done?'done':''}" data-rev="${e.id}|${x.id}" style="--c:${exColor(e.subject)}">
+      <button class="ck" aria-label="Cocher">${ic('check')}</button>
+      <a class="tt" href="#/etudes/r-${e.id}">Réviser ${esc(e.subject)} <small class="sub">${EX_KIND[x.kind].t} · ${x.dur} min</small></a><span class="tag">${exWhen(e.date)==='demain'?'examen demain':'examen '+exWhen(e.date)}</span></div>`).join('')}${all?'':'<div class="empty">Ajoute ta première tâche du jour</div>'}</div>
     <div class="addrow"><input id="tdIn" placeholder="Ajouter une tâche" enterkeyhint="done"><button class="addbtn" id="tdAdd" aria-label="Ajouter">${ic('plus')}</button></div>`;
   const add=()=>{const v=$('#tdIn').value.trim();if(!v)return;S.todos.push({id:uid(),text:v,date:t,done:false,order:Date.now()});save();renderTodos();$('#tdIn').focus();};
   $('#tdAdd').onclick=add;$('#tdIn').onkeydown=e=>{if(e.key==='Enter')add();};
-  $$('.todo',box).forEach(el=>{const it=S.todos.find(x=>x.id===el.dataset.id);
+  $$('.todo.rev',box).forEach(el=>{const [eid,sid]=el.dataset.rev.split('|');const e=S.exams.find(x=>x.id===eid),x=e&&e.sessions.find(y=>y.id===sid);if(!x)return;
+    $('.ck',el).onclick=()=>{x.done=!x.done;if(x.done)x.doneAt=Date.now();save();el.classList.toggle('done',x.done);el.classList.add('pop');if(navigator.vibrate&&x.done)navigator.vibrate(15);setTimeout(renderTodos,380);};});
+  $$('.todo:not(.rev)',box).forEach(el=>{const it=S.todos.find(x=>x.id===el.dataset.id);
     $('.ck',el).onclick=()=>{it.done=!it.done;if(it.done){it.doneAt=Date.now();if(it.date<t)it.date=t;}save();
       el.classList.toggle('done',it.done);el.classList.add('pop');if(navigator.vibrate&&it.done)navigator.vibrate(15);setTimeout(renderTodos,380);};
     $('.x',el).onclick=()=>{S.todos=S.todos.filter(x=>x!==it);save();renderTodos();};
@@ -1390,12 +1425,13 @@ function renderSection(m,p,sub){
   const cur=sub||(subs?slug(subs[0]):'');
   const later=p.id==='progres';
   m.innerHTML=`<h1 class="ptitle">${p.name}${p.id==='business'?'<span id="shBar"></span>':''}</h1>
-    ${subs?`<nav class="subnav">${subs.map(x=>`<a href="#/${p.id}/${slug(x)}" class="${slug(x)===cur||((cur.startsWith('p-')&&x==='Projets')||(cur.startsWith('o-')&&x==='Objectifs'))||(cur.startsWith('a-')&&x==='Apprentissages')?'on':''}">${x}</a>`).join('')}</nav>`:''}
+    ${subs?`<nav class="subnav">${subs.map(x=>`<a href="#/${p.id}/${slug(x)}" class="${slug(x)===cur||((cur.startsWith('p-')&&x==='Projets')||(cur.startsWith('o-')&&x==='Objectifs')||(cur.startsWith('r-')&&x==='Révisions'))||(cur.startsWith('a-')&&x==='Apprentissages')?'on':''}">${x}</a>`).join('')}</nav>`:''}
     <div id="sv"></div>`;
   const box=$('#sv');
   if(p.id==='business')shareBar($('#shBar'));
   if((p.id==='perso'||p.id==='business')&&cur.startsWith('p-'))return viewProject(box,cur.slice(2));
   if(p.id==='perso'&&cur.startsWith('o-'))return viewGoal(box,cur.slice(2));
+  if(p.id==='etudes'&&cur.startsWith('r-'))return viewExam(box,cur.slice(2));
   if(cur.startsWith('a-')&&p.id!=='progres')return viewLearnItem(box,p,cur.slice(2));
   if(cur==='apprentissages'&&p.id!=='progres')return viewLearn(box,p);
   const fn=VIEWS[p.id+'/'+cur];
@@ -1991,6 +2027,156 @@ function viewGoal(box,id){
   blocksEditor($('#gB',box),g);
   $('#gDel',box).onclick=()=>ask('Supprimer l’objectif ?','L’objectif, ses étapes et son contenu seront effacés.','Supprimer',()=>{S.goals=S.goals.filter(x=>x!==g);save();location.hash='#/perso/objectifs';});
 }
+
+/* =====================================================================
+   ÉTUDES › RÉVISIONS
+   Planning fondé sur deux méthodes bien établies (Dunlosky et al. 2013, Cepeda et al. 2008) :
+   - réviser en plusieurs séances étalées plutôt qu'en bloc (distributed practice)
+   - se tester (rappel actif, exercices, examen blanc) plutôt que relire (practice testing)
+   ===================================================================== */
+const EX_SIZE={petit:{n:3,dur:30,label:'Petit contrôle'},examen:{n:5,dur:45,label:'Examen'},final:{n:7,dur:60,label:'Gros examen final'}};
+const EX_SIZE_BY_LABEL=Object.fromEntries(Object.entries(EX_SIZE).map(([k,v])=>[v.label,k]));
+const EX_KIND={
+  fiche:{t:'Tour du cours',m:'Parcours tout le cours et fais une fiche par chapitre, l’essentiel sur une page. Note ce que tu ne comprends pas.'},
+  rappel:{t:'Rappel actif',m:'Cours fermé, écris ou dis tout ce dont tu te souviens. Ensuite compare avec tes fiches et complète en couleur ce qui manquait.'},
+  exos:{t:'Exercices',m:'Fais des exercices sans regarder la correction. Note chaque blocage, c’est ce qu’il faut retravailler.'},
+  blanc:{t:'Examen blanc',m:'Mets-toi en conditions réelles, chronométré et sans notes. Corrige-toi ensuite et liste tes erreurs.'},
+  veille:{t:'Dernier tour',m:'Relis tes fiches et la liste de tes erreurs. Pas de nouvelle matière. Couche-toi tôt.'},
+  express:{t:'Révision express',m:'Rappel actif sur les points clés puis quelques exercices. Garde 10 minutes pour relire tes erreurs.'}};
+const exColor=subj=>{const k=String(subj||'').trim().toLowerCase();if(!S.subjColors)S.subjColors={};
+  if(!S.subjColors[k]){const used=Object.values(S.subjColors);const pal=[COLORS[0],COLORS[1],COLORS[2],COLORS[3],COLORS[4],COLORS[5],COLORS[6]];S.subjColors[k]=pal.find(c=>!used.includes(c))||pal[used.length%7];}
+  return S.subjColors[k];};
+const daysTo=d=>Math.round((parse(d)-parse(today()))/864e5);
+const exWhen=d=>{const n=daysTo(d);return n===0?'aujourd’hui':n===1?'demain':n>1?`dans ${n} j`:n===-1?'hier':`il y a ${-n} j`;};
+function exTotal(e){const sz=EX_SIZE[e.size]||EX_SIZE.examen;const c=(e.chapters||[]).length;return Math.min(sz.n*2,sz.n+Math.max(0,Math.ceil((c-3)/2)));}
+/* (Re)calcule les séances pas encore faites, de aujourd'hui à la veille de l'examen. */
+function exPlan(e){
+  const sz=EX_SIZE[e.size]||EX_SIZE.examen;
+  e.sessions=(e.sessions||[]);
+  const done=e.sessions.filter(x=>x.done).sort((a,b)=>a.date.localeCompare(b.date));
+  const total=exTotal(e);
+  const avail=daysTo(e.date); // jours disponibles : aujourd'hui … veille
+  let left=Math.max(0,total-done.length);
+  // une séance déjà faite aujourd'hui : on ne remet rien d'autre aujourd'hui
+  const doneToday=done.some(x=>x.date===today());
+  const first=doneToday?1:0, span=avail-first;
+  if(avail<=0||span<=0||!left){e.sessions=done;e.planned=today();return;}
+  const n=Math.min(left,span);
+  const dur=Math.min(120,Math.max(20,Math.round(left*sz.dur/n/5)*5));
+  let off=[];
+  for(let i=0;i<n;i++){const x=n===1?1:i/(n-1);off.push(first+Math.round((span-1)*Math.pow(x,.8)));}
+  for(let i=1;i<n;i++)off[i]=Math.max(off[i],off[i-1]+1);
+  for(let i=n-1;i>=0;i--)off[i]=Math.min(off[i],(i===n-1?avail-1:off[i+1]-1));
+  // type de chaque séance selon sa place dans tout le planning
+  const T=done.length+n,kinds=[];
+  for(let k=0;k<T;k++){
+    if(T===1)kinds.push('express');
+    else if(k===0)kinds.push('fiche');
+    else if(k===T-1)kinds.push('veille');
+    else if(k===T-2&&T>=4)kinds.push('blanc');
+    else kinds.push((k%2)?'rappel':'exos');}
+  // chapitres : chaque chapitre revient au moins deux fois dans les séances du milieu
+  const ch=(e.chapters||[]).map(c=>c.id),mid=[];for(let k=0;k<T;k++)if(kinds[k]==='rappel'||kinds[k]==='exos')mid.push(k);
+  const chapOf={};
+  if(ch.length&&mid.length){const per=Math.max(1,Math.ceil(ch.length*2/mid.length));let j=0;
+    for(const k of mid){chapOf[k]=[];for(let q=0;q<Math.min(per,ch.length);q++){chapOf[k].push(ch[j%ch.length]);j++;}chapOf[k]=[...new Set(chapOf[k])];}}
+  const t0=parse(today());
+  const fresh=off.map((o,i)=>{const k=done.length+i;return {id:uid(),date:ymd(addDays(t0,o)),dur,kind:kinds[k],chap:chapOf[k]||[],done:false};});
+  done.forEach((x,k)=>{x.kind=x.kind||kinds[k];});
+  e.sessions=[...done,...fresh];e.planned=today();
+}
+/* Une séance ratée (date passée, pas faite) : on refait tout le planning à partir d'aujourd'hui. */
+function exCheck(){let ch=false;const t=today();
+  for(const e of S.exams||[]){if(e.date<t)continue;
+    if((e.sessions||[]).some(x=>!x.done&&x.date<t)||!e.sessions){exPlan(e);ch=true;}}
+  if(ch)save();}
+const exUpcoming=()=>(S.exams||[]).filter(e=>e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date));
+const exPct=e=>{const L=e.sessions||[];return L.length?Math.round(L.filter(x=>x.done).length/L.length*100):0;};
+const exName=e=>e.subject+(e.title?' · '+e.title:'');
+function exNew(){
+  const subs=[...new Set((S.exams||[]).map(e=>e.subject).filter(Boolean))];
+  editItem({title:'Nouvel examen',isNew:true,item:{id:uid(),at:Date.now(),size:'Examen',date:ymd(addDays(new Date(),7)),chapters:[],sessions:[],notes:''},
+    fields:[{k:'subject',label:'Matière',ph:subs.length?'ex. '+subs.slice(0,3).join(', '):'ex. Maths'},{k:'title',label:'Sur quoi (facultatif)',ph:'ex. Chapitres 3 à 5'},
+      {k:'date',label:'Date de l’examen',type:'date'},{k:'size',label:'Taille',type:'select',options:Object.values(EX_SIZE).map(x=>x.label)}],
+    onSave:x=>{x.size=EX_SIZE_BY_LABEL[x.size]||'examen';if(!x.date||x.date<today())x.date=ymd(addDays(new Date(),7));
+      S.exams.push(x);exPlan(x);location.hash='#/etudes/r-'+x.id;}});
+}
+let revMonth=null;
+VIEWS['etudes/revisions']=function v(box){
+  exCheck();
+  const L=exUpcoming(),past=(S.exams||[]).filter(e=>e.date<today()).sort((a,b)=>b.date.localeCompare(a.date));
+  box.innerHTML=`<div class="wrap"><div class="ptool"><span class="sub">${L.length?`${L.length} examen${L.length>1?'s':''} à venir`:''}</span><button class="btn pri" data-add>${ic('plus')}Nouvel examen</button></div>
+    ${L.length?`<div class="cards">${L.map(e=>{const pc=exPct(e),nx=(e.sessions||[]).find(x=>!x.done),n=daysTo(e.date);return `<a class="fcard ex-card" href="#/etudes/r-${e.id}" style="--c:${exColor(e.subject)}">
+      <div class="fhead"><b>${esc(e.subject)}</b><span class="ex-cd ${n<=2?'hot':''}">${exWhen(e.date)}</span></div>
+      ${e.title?`<div class="sub">${esc(e.title)}</div>`:''}
+      <div class="bar"><i style="width:${pc}%"></i></div>
+      <div class="fmeta"><span class="sub">${nx?`${nx.date===today()?'Aujourd’hui':fmtDay(nx.date)} · ${EX_KIND[nx.kind].t} · ${nx.dur} min`:'Révisions terminées'}</span><span class="sub" style="margin-left:auto">${pc}%</span></div></a>`;}).join('')}</div>`
+      :`<div class="card soon"><b>Aucun examen à venir</b>Ajoute un examen et Planéo te fait un planning de révision jour par jour.</div>`}
+    <div class="card" style="margin-top:16px" id="revCal"></div>
+    ${past.length?`<details class="ex-past"><summary class="sub">${past.length} examen${past.length>1?'s':''} passé${past.length>1?'s':''}</summary><div class="todos" style="margin-top:8px">${past.map(e=>`<a class="todo" href="#/etudes/r-${e.id}"><span class="dot" style="background:${exColor(e.subject)}"></span><span class="tt">${esc(exName(e))}</span><span class="sub">${fmtDay(e.date)}</span></a>`).join('')}</div></details>`:''}</div>`;
+  $('[data-add]',box).onclick=exNew;
+  revCalendar($('#revCal',box),()=>v(box));
+};
+function revCalendar(el,rerender){
+  const t=parse(today());if(!revMonth)revMonth=new Date(t.getFullYear(),t.getMonth(),1);
+  const y=revMonth.getFullYear(),m=revMonth.getMonth();
+  const start=addDays(new Date(y,m,1),-((new Date(y,m,1).getDay()+6)%7));
+  const by={};
+  for(const e of S.exams||[]){for(const x of e.sessions||[])(by[x.date]=by[x.date]||[]).push({e,x});(by[e.date]=by[e.date]||[]).push({e,exam:1});}
+  const cells=[...Array(42)].map((_,i)=>addDays(start,i));
+  el.innerHTML=`<div class="cardhead"><h2>Calendrier des révisions</h2><div class="rc-nav"><button class="iconbtn" data-m="-1">${ic('left')}</button><b>${revMonth.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</b><button class="iconbtn" data-m="1" style="transform:scaleX(-1)">${ic('left')}</button></div></div>
+    <div class="rc-grid">${DAYS.map(d=>`<div class="rc-h">${d}</div>`).join('')}${cells.map(d=>{const k=ymd(d),L=by[k]||[];return `<div class="rc-d ${d.getMonth()!==m?'out':''} ${k===today()?'today':''}"><span class="rc-n">${d.getDate()}</span>
+      ${L.map(o=>o.exam?`<a class="rc-ex" href="#/etudes/r-${o.e.id}" style="--c:${exColor(o.e.subject)}">${esc(o.e.subject)}</a>`:`<a class="rc-s ${o.x.done?'done':''}" href="#/etudes/r-${o.e.id}" style="--c:${exColor(o.e.subject)}" title="${esc(EX_KIND[o.x.kind].t)} · ${o.x.dur} min">${esc(o.e.subject)}</a>`).join('')}</div>`;}).join('')}</div>
+    <div class="rc-leg sub"><span><i class="rc-s"></i>séance</span><span><i class="rc-ex"></i>jour d’examen</span></div>`;
+  $$('[data-m]',el).forEach(b=>b.onclick=()=>{revMonth=new Date(y,m+(+b.dataset.m),1);rerender();});
+}
+function viewExam(box,id){
+  const e=(S.exams||[]).find(x=>x.id===id);if(!e){location.hash='#/etudes/revisions';return;}
+  e.chapters=e.chapters||[];e.sessions=e.sessions||[];
+  if(e.date>=today()&&e.sessions.some(x=>!x.done&&x.date<today())){exPlan(e);save();}
+  let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(save,500);};
+  const replan=()=>{exPlan(e);save();draw();};
+  const draw=()=>{
+    const pc=exPct(e),past=e.date<today();
+    $('#xP',box).innerHTML=`<div class="gbig"><div class="gring">${ringSVG(pc,96)}<b>${pc}%</b></div>
+      <div class="gfig"><div class="ex-big">${past?'Examen passé':exWhen(e.date)}</div><div class="sub">${e.sessions.filter(x=>x.done).length} séance${e.sessions.filter(x=>x.done).length>1?'s':''} faite${e.sessions.filter(x=>x.done).length>1?'s':''} sur ${e.sessions.length}</div>
+      ${past?'':`<button class="btn" id="xRe">${ic('calendar')}Refaire le planning</button>`}</div></div>`;
+    const cn=Object.fromEntries(e.chapters.map(c=>[c.id,c.name]));
+    $('#xS',box).innerHTML=`<div class="cardhead"><h2>Séances</h2></div><div class="ex-sess">${e.sessions.map(x=>{const K=EX_KIND[x.kind]||EX_KIND.express;const isT=x.date===today();return `<div class="ex-s ${x.done?'done':''} ${isT?'today':''}" data-id="${x.id}">
+      <button class="ck">${ic('check')}</button>
+      <div class="ex-sb"><div class="ex-st"><b>${K.t}</b><span class="sub">${isT?'Aujourd’hui':fmtDay(x.date)} · ${x.dur} min</span></div>
+      ${x.chap&&x.chap.length?`<div class="chips ex-ch">${x.chap.filter(c=>cn[c]).map(c=>`<span class="chip">${esc(cn[c])}</span>`).join('')}</div>`:''}
+      <p>${K.m}</p></div></div>`;}).join('')||`<div class="empty">${past?'Plus de séance, l’examen est passé.':'Aucune séance. Vérifie la date de l’examen.'}</div>`}</div>`;
+    $('#xC',box).innerHTML=`<div class="cardhead"><div><h2>Chapitres</h2><div class="sub">Facultatif. Plus il y en a, plus il y a de séances.</div></div></div>
+      <div class="todos">${e.chapters.map(c=>`<div class="todo" data-id="${c.id}"><span class="tt">${esc(c.name)}</span><button class="x">${ic('x')}</button></div>`).join('')}</div>
+      <div class="addrow"><input id="xIn" placeholder="Ajouter un chapitre"><button class="addbtn" id="xAdd">${ic('plus')}</button></div>`;
+    const r=$('#xRe',box);if(r)r.onclick=()=>{replan();toast('Planning recalculé');};
+    $$('.ex-s',box).forEach(el=>{const x=e.sessions.find(y=>y.id===el.dataset.id);$('.ck',el).onclick=()=>{
+      x.done=!x.done;if(x.done){x.doneAt=Date.now();if(x.date>today())x.date=today();}save();
+      el.classList.toggle('done',x.done);el.classList.add('pop');if(navigator.vibrate&&x.done)navigator.vibrate(15);setTimeout(draw,380);};});
+    const add=()=>{const v=$('#xIn',box).value.trim();if(!v)return;e.chapters.push({id:uid(),name:v});if(e.date>=today())exPlan(e);save();draw();$('#xIn',box).focus();};
+    $('#xAdd',box).onclick=add;$('#xIn',box).onkeydown=ev=>{if(ev.key==='Enter')add();};
+    $$('#xC .todo',box).forEach(el=>{$('.x',el).onclick=()=>{e.chapters=e.chapters.filter(c=>c.id!==el.dataset.id);if(e.date>=today())exPlan(e);save();draw();};});
+  };
+  const subs=[...new Set((S.exams||[]).map(x=>x.subject).filter(Boolean))];
+  box.innerHTML=`<div class="wrap page"><a class="btn" href="#/etudes/revisions">${ic('left')}Révisions</a>
+    <div class="card" style="margin-top:14px;--c:${exColor(e.subject)}"><input class="ptin" id="xT" value="${esc(e.subject)}" placeholder="Matière" list="xSubs"><datalist id="xSubs">${subs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+      <input id="xTi" class="ex-ti" value="${esc(e.title||'')}" placeholder="Sur quoi (ex. chapitres 3 à 5)">
+      <div class="chips" id="xZ" style="margin:10px 0 12px">${Object.entries(EX_SIZE).map(([k,z])=>`<button class="chip ${e.size===k?'on':''}" data-v="${k}">${z.label}</button>`).join('')}</div>
+      <div class="lmeta"><label class="sub gl">Date de l’examen <input id="xD" type="date" value="${e.date}"></label></div></div>
+    <div class="card" style="margin-top:14px" id="xP"></div>
+    <div class="ex-two"><div class="card" id="xS"></div><div><div class="card" id="xC"></div>
+      <div class="card" style="margin-top:14px"><div class="cardhead"><h2>Notes</h2></div><textarea id="xN" rows="5" placeholder="Ce qui tombe, ce que le prof a dit, le format…" style="resize:vertical">${esc(e.notes||'')}</textarea></div></div></div>
+    <div style="text-align:center;margin-top:18px"><button class="btn danger" id="xDel">${ic('trash')}Supprimer l’examen</button></div></div>`;
+  draw();
+  $('#xT',box).oninput=ev=>{e.subject=ev.target.value;later();};
+  $('#xTi',box).oninput=ev=>{e.title=ev.target.value;later();};
+  $('#xN',box).oninput=ev=>{e.notes=ev.target.value;later();};
+  $$('#xZ .chip',box).forEach(b=>b.onclick=()=>{e.size=b.dataset.v;$$('#xZ .chip',box).forEach(c=>c.classList.toggle('on',c===b));if(e.date>=today())replan();else save();});
+  $('#xD',box).onchange=ev=>{if(!ev.target.value)return;e.date=ev.target.value;if(e.date>=today())replan();else{save();draw();}};
+  $('#xDel',box).onclick=()=>ask('Supprimer l’examen ?','L’examen et son planning seront effacés.','Supprimer',()=>{S.exams=S.exams.filter(x=>x!==e);save();location.hash='#/etudes/revisions';});
+}
+
 function ringSVG(pc,size){const r=size/2-7,C=2*Math.PI*r;return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" style="transform:rotate(-90deg)"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--s3)" stroke-width="9"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--ok)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc/100)}" style="transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1)"/></svg>`;}
 
 /* ---------- Perso : habitudes ---------- */
