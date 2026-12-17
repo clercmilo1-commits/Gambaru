@@ -121,6 +121,7 @@ main{padding:12px 40px 120px}
 .cal .dname.today b{color:#fff;background:var(--acc);width:32px;height:32px;border-radius:999px;display:grid;place-items:center;margin:2px auto 0;font-size:15px}
 [data-theme="clair"] .cal .dname.today b,[data-theme="creme"] .cal .dname.today b{color:#fff}
 .cal .scroll{overflow-y:auto;position:relative;border-radius:14px}
+.cal .scroll.fit{overflow:hidden}
 .cal .grid{display:grid;grid-template-columns:var(--gut) repeat(7,1fr);position:relative;height:calc(var(--hp) * 24)}
 .cal .hours{position:relative}
 .cal .hours span{position:absolute;right:8px;font-size:11px;color:var(--tx3);transform:translateY(-50%);font-variant-numeric:tabular-nums}
@@ -939,7 +940,7 @@ function renderHomeCal(){
   box.innerHTML=`<div class="calhead"><button class="caltitle" id="toPlan" title="Ouvrir la planification">Ma semaine ${ic('right')}</button>
     <span class="sub">${weekLabel(ws)}</span></div><div id="homeCal"></div>`;
   $('#toPlan').onclick=()=>{planWeek=ws;location.hash='#/plan';};
-  weekGrid($('#homeCal'),ws,{planning:false,height:Math.min(620,Math.max(420,innerHeight-330))});
+  weekGrid($('#homeCal'),ws,{planning:false,fit:true});
 }
 
 /* =====================================================================
@@ -964,9 +965,15 @@ function weekGrid(host,ws,opt){
   const hp=isPhone?40:(opt.planning?48:44);
   const t=today();
   const days=[...Array(7)].map((_,i)=>ymd(addDays(ws,i)));
+  let h0=0,h1=24;
+  if(opt.fit){ // accueil : pas de défilement interne, on montre toute la journée utile
+    const all=days.flatMap(d=>eventsOn(d));
+    h0=Math.min(7,...all.map(e=>Math.floor(e.start/60)));
+    h1=24;
+  }
   host.innerHTML=`<div class="cal" style="--hp:${hp}px">
     <div class="days"><div></div>${days.map((d,i)=>`<div class="dname ${d===t?'today':''}">${DAYS[i]}<b>${parse(d).getDate()}</b></div>`).join('')}</div>
-    <div class="scroll" style="height:${opt.height}px"><div class="grid">
+    <div class="scroll${opt.fit?' fit':''}" style="height:${opt.fit?(h1-h0)*hp+12:opt.height}px"><div class="grid" style="${opt.fit?`margin-top:${12-h0*hp}px`:''}">
       <div class="hours">${[...Array(23)].map((_,i)=>`<span style="top:${(i+1)*hp}px">${i+1}h</span>`).join('')}</div>
       ${days.map(d=>`<div class="col ${d===t?'today':''}" data-day="${d}"></div>`).join('')}
     </div></div></div>`;
@@ -1001,7 +1008,7 @@ function weekGrid(host,ws,opt){
   placeNow(host);
   const first=Math.min(...days.flatMap(d=>eventsOn(d).map(e=>e.start)),8*60);
   const nowM=new Date().getHours()*60;
-  sc.scrollTop=Math.max(0,(days.includes(t)?Math.min(first,nowM-60):first)/60*hp-10);
+  if(!opt.fit)sc.scrollTop=Math.max(0,(days.includes(t)?Math.min(first,nowM-60):first)/60*hp-10);
 }
 function placeNow(host){
   $$('.nowline').forEach(n=>n.remove());
