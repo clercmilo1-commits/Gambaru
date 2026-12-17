@@ -595,19 +595,30 @@ const lsKey=()=>'gb-state-'+(USER?USER.id:'demo');
 function save(){S._ts=Date.now();try{localStorage.setItem(lsKey(),JSON.stringify(S));}catch(e){}dirty=true;queueSync();}
 function loadLocal(){try{return JSON.parse(localStorage.getItem(lsKey())||'null');}catch(e){return null;}}
 function queueSync(){if(!SB||!USER)return;clearTimeout(syncTimer);syncTimer=setTimeout(push,1200);}
+let pulledOk=false, syncErr='', lastSync=0;
+const errMsg=e=>String((e&&(e.message||e.error_description||e.msg))||e||'erreur inconnue').slice(0,160);
+const hasContent=x=>!!x&&((x.health&&x.health.weights&&x.health.weights.length)||(x.projects&&x.projects.length)||(x.todos&&x.todos.length)||(x.events&&x.events.length)||(x.notes&&x.notes.length)||(x.learn&&x.learn.length)||(x.goals&&x.goals.length)||(x.sport&&x.sport.progs&&x.sport.progs.length));
+const bkKey=()=>'gb-backup-'+(USER?USER.id:'demo');
+function backupLocal(){if(hasContent(S))try{localStorage.setItem(bkKey(),JSON.stringify({at:Date.now(),S}));}catch(e){}}
 async function push(){
   if(!SB||!USER)return;
+  /* Jamais d'envoi tant qu'on n'a pas lu ce qui est déjà en ligne : sinon un appareil vide écraserait les données. */
+  if(!pulledOk){await pull(true);if(!pulledOk)return;}
   try{const {error}=await SB.from('gb_state').upsert({user_id:USER.id,data:S,updated_at:new Date().toISOString()});
-    if(error)throw error; dirty=false; syncState='ok';}
-  catch(e){console.warn('sync',e);syncState='err';}
+    if(error)throw error; dirty=false; syncState='ok'; syncErr=''; lastSync=Date.now();}
+  catch(e){console.warn('sync',e);syncState='err';syncErr=errMsg(e);}
 }
-async function pull(){
-  if(!SB||!USER||dirty)return false;
-  try{const {data,error}=await SB.from('gb_state').select('data').eq('user_id',USER.id).maybeSingle();
-    if(error)throw error; syncState='ok';
-    if(data&&data.data&&(data.data._ts||0)>(S._ts||0)){S=migrate(data.data);localStorage.setItem(lsKey(),JSON.stringify(S));return true;}
-    if(!data){push();}
-  }catch(e){console.warn('pull',e);syncState='err';}
+async function pull(force){
+  if(!SB||!USER)return false;
+  if(dirty&&pulledOk&&!force)return false;
+  try{const {data,error}=await SB.from('gb_state').select('data,updated_at').eq('user_id',USER.id).maybeSingle();
+    if(error)throw error; syncState='ok'; syncErr=''; lastSync=Date.now();
+    const first=!pulledOk; pulledOk=true;
+    if(first&&data&&data.data&&hasContent(S)&&!hasContent(data.data)){dirty=true;push();return false;}
+    if(data&&data.data&&((data.data._ts||0)>(S._ts||0)||(first&&!hasContent(S)&&hasContent(data.data)))){
+      backupLocal();S=migrate(data.data);dirty=false;localStorage.setItem(lsKey(),JSON.stringify(S));return true;}
+    if(!data||(first&&dirty)){push();}
+  }catch(e){console.warn('pull',e);syncState='err';syncErr=errMsg(e);}
   return false;
 }
 function migrate(s){const d=defaultState();for(const k in d)if(s[k]===undefined)s[k]=d[k];s.theme.pages=s.theme.pages||{};if(s.theme.pages.projets){s.theme.pages.perso=s.theme.pages.projets;delete s.theme.pages.projets;}
@@ -739,7 +750,7 @@ async function startApp(user,init){
     S._ts=0;}
   S=migrate(S);
   if(init){S.profile.prenom=init.prenom||S.profile.prenom;if(init.city)S.profile.city=init.city;S._ts=Date.now();localStorage.setItem(lsKey(),JSON.stringify(S));}
-  if(!DEMO){await pull();if(init)push();}
+  if(!DEMO){await pull(true);if(init)push();if(!pulledOk)setTimeout(()=>toast('Pas synchronisé : '+syncErr),400);}
   shell();route=(location.hash.slice(2)||'home');render();
 }
 window.addEventListener('hashchange',()=>{if(!S)return;route=location.hash.slice(2)||'home';render();window.scrollTo(0,0);});
@@ -1268,8 +1279,10 @@ function renderSettings(m){
     </div>
     <div class="card"><div class="srow"><div class="l">Mes citations<small>${S.quotes.length} citations, une nouvelle toutes les ${S.quoteEvery===60?'heures':S.quoteEvery+' min'}</small></div><button class="btn" id="sQ">Modifier</button></div></div>
     <div class="card">
-      <div class="srow"><div class="l">Compte<small>${DEMO?'Mode démo, rien n’est envoyé en ligne':`Pseudo ${esc(pseudo)} · ${syncState==='ok'?'synchronisé':'pas synchronisé, vérifie internet'}`}</small></div>
+      <div class="srow"><div class="l">Compte<small>${DEMO?'Mode démo (adresse avec ?demo) : rien n’est envoyé en ligne, rien n’est partagé avec ton téléphone':`Pseudo ${esc(pseudo)}`}</small></div>
       ${DEMO?'':`<button class="btn danger" id="sOut">${ic('logout')}Se déconnecter</button>`}</div>
+      ${DEMO?'':`<div class="srow"><div class="l">Synchronisation<small id="sSy">${syncState==='ok'&&pulledOk?`<span style="color:var(--ok)">À jour</span>${lastSync?' · '+new Date(lastSync).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):''}`:`<span style="color:var(--danger)">Pas synchronisé</span>${syncErr?' · '+esc(syncErr):''}`}</small></div><button class="btn" id="sSync">Synchroniser maintenant</button></div>`}
+      ${(()=>{try{const b=JSON.parse(localStorage.getItem(bkKey())||'null');return b?`<div class="srow"><div class="l">Sauvegarde de cet appareil<small>Données de cet appareil avant la dernière synchro, ${new Date(b.at).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div><button class="btn" id="sBk">Récupérer</button></div>`:'';}catch(e){return '';}})()}
     </div>
   </div>`;
   $('#sN').onchange=()=>{S.profile.prenom=$('#sN').value.trim();save();toast('Prénom enregistré');};
@@ -1277,6 +1290,8 @@ function renderSettings(m){
   $$('#sT button').forEach(b=>b.onclick=()=>{S.theme.global=b.dataset.t;save();render();});
   const tr=$('#sTR');if(tr)tr.onclick=()=>{S.theme.pages={};save();render();};
   $('#sQ').onclick=editQuotes;
+  const sy=$('#sSync');if(sy)sy.onclick=async()=>{sy.disabled=true;sy.textContent='…';const ch=await pull(true);if(pulledOk&&dirty)await push();toast(syncState==='ok'?(ch?'Données récupérées depuis le compte':'Synchronisé'):'Échec : '+syncErr);render();};
+  const bk=$('#sBk');if(bk)bk.onclick=()=>ask('Récupérer la sauvegarde ?','Les données de cet appareil d’avant la synchro remplacent les données actuelles, puis sont envoyées sur ton compte.','Récupérer',()=>{const b=JSON.parse(localStorage.getItem(bkKey()));S=migrate(b.S);save();toast('Sauvegarde récupérée');render();},false);
   const o=$('#sOut');if(o)o.onclick=()=>ask('Se déconnecter ?','Tes données restent en ligne. Tu pourras te reconnecter avec ton pseudo.','Se déconnecter',async()=>{
     clearTimeout(syncTimer);if(dirty)await push();await sb().auth.signOut();localStorage.removeItem(lsKey());S=null;USER=null;location.hash='';renderAuth();});
 }
