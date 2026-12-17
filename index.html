@@ -142,6 +142,19 @@ main{padding:12px 40px 120px}
 .todo.hw{box-shadow:inset 3px 0 0 var(--c)}.todo.hw .tt{cursor:pointer}
 .hw-sub{font-weight:600;color:var(--c)}
 .hw-g{margin-bottom:14px}
+.gr-avg{font-size:20px;font-weight:650}
+.gr-need{margin-top:6px;font-size:14px;font-weight:600;color:var(--tx)}
+.gr-rows{display:flex;flex-direction:column;gap:6px}
+.gr-row{display:flex;gap:6px;align-items:center}
+.gr-row .gr-n{flex:1;min-width:0}
+.gr-w{display:flex;align-items:center;gap:4px;flex:none}.gr-w input{width:62px;text-align:right}.gr-w span{color:var(--tx3);font-size:13px}
+.gr-sc{width:84px;flex:none;text-align:center}
+.gr-p{width:64px;flex:none;text-align:right;font-weight:600;font-size:14px}
+.gr-cat{padding:12px;border-radius:16px;background:var(--s2);margin-bottom:10px}.gr-cat input{background:var(--s1)}
+.gr-ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.gr-add{margin-top:8px}
+.gr-goal{display:flex;align-items:center;gap:8px;margin-top:8px}.gr-goal input{width:80px}
+@media(max-width:860px){.gr-p{display:none}.gr-w input{width:50px}.gr-sc{width:74px}}
 .tag.hot{background:color-mix(in srgb,#e06a6a 25%,var(--s1));color:var(--tx)}.todo.rev{box-shadow:inset 3px 0 0 var(--c)}
 .rc-nav{display:flex;align-items:center;gap:8px}.rc-nav b{min-width:130px;text-align:center;text-transform:capitalize;font-weight:600}
 .rc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
@@ -638,6 +651,7 @@ function defaultState(prenom,city){
     todos:[],
     exams:[],
     homework:[],
+    grades:null,
     cats,
     templates:[
       {id:uid(),name:'Sport',dur:90,cat:'sport'},
@@ -658,7 +672,7 @@ function loadLocal(){try{return JSON.parse(localStorage.getItem(lsKey())||'null'
 function queueSync(){if(!SB||!USER)return;clearTimeout(syncTimer);syncTimer=setTimeout(push,1200);}
 let pulledOk=false, syncErr='', lastSync=0;
 const errMsg=e=>String((e&&(e.message||e.error_description||e.msg))||e||'erreur inconnue').slice(0,160);
-const hasContent=x=>!!x&&((x.health&&x.health.weights&&x.health.weights.length)||(x.projects&&x.projects.length)||(x.todos&&x.todos.length)||(x.events&&x.events.length)||(x.notes&&x.notes.length)||(x.learn&&x.learn.length)||(x.goals&&x.goals.length)||(x.exams&&x.exams.length)||(x.homework&&x.homework.length)||(x.sport&&x.sport.progs&&x.sport.progs.length));
+const hasContent=x=>!!x&&((x.health&&x.health.weights&&x.health.weights.length)||(x.projects&&x.projects.length)||(x.todos&&x.todos.length)||(x.events&&x.events.length)||(x.notes&&x.notes.length)||(x.learn&&x.learn.length)||(x.goals&&x.goals.length)||(x.exams&&x.exams.length)||(x.homework&&x.homework.length)||(x.grades&&x.grades.subjects&&x.grades.subjects.length)||(x.sport&&x.sport.progs&&x.sport.progs.length));
 const bkKey=()=>'gb-backup-'+(USER?USER.id:'demo');
 function backupLocal(){if(hasContent(S))try{localStorage.setItem(bkKey(),JSON.stringify({at:Date.now(),S}));}catch(e){}}
 async function push(){
@@ -1432,13 +1446,14 @@ function renderSection(m,p,sub){
   const cur=sub||(subs?slug(subs[0]):'');
   const later=p.id==='progres';
   m.innerHTML=`<h1 class="ptitle">${p.name}${p.id==='business'?'<span id="shBar"></span>':''}</h1>
-    ${subs?`<nav class="subnav">${subs.map(x=>`<a href="#/${p.id}/${slug(x)}" class="${slug(x)===cur||((cur.startsWith('p-')&&x==='Projets')||(cur.startsWith('o-')&&x==='Objectifs')||(cur.startsWith('r-')&&x==='Révisions'))||(cur.startsWith('a-')&&x==='Apprentissages')?'on':''}">${x}</a>`).join('')}</nav>`:''}
+    ${subs?`<nav class="subnav">${subs.map(x=>`<a href="#/${p.id}/${slug(x)}" class="${slug(x)===cur||((cur.startsWith('p-')&&x==='Projets')||(cur.startsWith('o-')&&x==='Objectifs')||(cur.startsWith('r-')&&x==='Révisions')||(cur.startsWith('m-')&&x==='Moyennes'))||(cur.startsWith('a-')&&x==='Apprentissages')?'on':''}">${x}</a>`).join('')}</nav>`:''}
     <div id="sv"></div>`;
   const box=$('#sv');
   if(p.id==='business')shareBar($('#shBar'));
   if((p.id==='perso'||p.id==='business')&&cur.startsWith('p-'))return viewProject(box,cur.slice(2));
   if(p.id==='perso'&&cur.startsWith('o-'))return viewGoal(box,cur.slice(2));
   if(p.id==='etudes'&&cur.startsWith('r-'))return viewExam(box,cur.slice(2));
+  if(p.id==='etudes'&&cur.startsWith('m-'))return viewGrades(box,cur.slice(2));
   if(cur.startsWith('a-')&&p.id!=='progres')return viewLearnItem(box,p,cur.slice(2));
   if(cur==='apprentissages'&&p.id!=='progres')return viewLearn(box,p);
   const fn=VIEWS[p.id+'/'+cur];
@@ -2213,6 +2228,104 @@ VIEWS['etudes/devoirs']=function v(box){
   $('[data-add]',box).onclick=()=>hwEdit(null);
   $$('.todo.hw',box).forEach(el=>{const h=L.find(x=>x.id===el.dataset.hw);$('.ck',el).onclick=()=>hwToggle(h,el,()=>v(box));$('.tt',el).onclick=()=>hwEdit(h);});
 };
+
+/* ---------- Études › Moyennes ---------- */
+const sessName=d=>{const m=d.getMonth(),y=d.getFullYear();return m>=7?'Automne '+y:m<=4?'Hiver '+y:'Été '+y;};
+function grInit(){const G=S.grades=S.grades||{};G.scale=G.scale||100;G.sessions=G.sessions||[];G.subjects=G.subjects||[];
+  if(!G.sessions.length){const id=uid();G.sessions.push({id,name:sessName(new Date())});G.current=id;}
+  if(!G.sessions.some(x=>x.id===G.current))G.current=G.sessions[G.sessions.length-1].id;return G;}
+const grParse=(v,max)=>{v=String(v||'').trim().replace(',','.');if(!v)return null;const m=v.match(/^([\d.]+)\s*\/\s*([\d.]+)$/);
+  if(m){const a=+m[1],b=+m[2];return b>0?{score:a,max:b}:null;}const n=parseFloat(v);return isNaN(n)?null:{score:n,max:max};};
+const grPct=e=>e.score===''||e.score==null||!(e.max>0)?null:e.score/e.max*100;
+function grEffW(sub,e){const w=num(e.w);if(sub.mode!=='cats')return w;const c=(sub.cats||[]).find(x=>x.id===e.cat);return c?num(c.w)*w/100:0;}
+function grStats(sub){let W=0,Wg=0,P=0;for(const e of sub.evals||[]){const w=grEffW(sub,e);W+=w;const p=grPct(e);if(p!=null){Wg+=w;P+=w*p;}}
+  const avg=Wg>0?P/Wg:null,R=W-Wg,goal=num(sub.goal);
+  let need=null;if(goal>0&&R>0.0001)need=(goal*W-P)/R;
+  return {avg,W,Wg,R,need,goal,earned:P/100};}
+const fmtG=pc=>{if(pc==null)return '–';const sc=(S.grades&&S.grades.scale)||100;return sc===20?(Math.round(pc/5*10)/10).toString().replace('.',',')+'/20':(Math.round(pc*10)/10).toString().replace('.',',')+' %';};
+const grColor=pc=>pc==null?'var(--tx3)':pc>=80?'#4fb27a':pc>=65?'#e0a54a':'#e06a6a';
+function grNeedTxt(st){if(st.need==null)return st.goal>0&&st.R<=0.0001?(st.avg>=st.goal?'Objectif atteint':'Objectif manqué'):'';
+  if(st.need<=0)return 'Objectif déjà assuré';if(st.need>100)return `Objectif ${fmtG(st.goal)} hors d’atteinte`;
+  return `Il te faut ${fmtG(st.need)} sur le reste pour ${fmtG(st.goal)}`;}
+VIEWS['etudes/moyennes']=function v(box){
+  const G=grInit();const subs=G.subjects.filter(x=>x.session===G.current);
+  const avgs=subs.map(x=>grStats(x).avg).filter(x=>x!=null),gen=avgs.length?avgs.reduce((a,b)=>a+b,0)/avgs.length:null;
+  box.innerHTML=`<div class="wrap"><div class="ptool"><div class="chips">${G.sessions.map(x=>`<button class="chip ${x.id===G.current?'on':''}" data-s="${x.id}">${esc(x.name)}</button>`).join('')}<button class="chip" data-ns>${ic('plus')}Session</button></div>
+    <button class="btn pri" data-add>${ic('plus')}Nouvelle matière</button></div>
+    <div class="card gr-top"><div class="gbig"><div class="gring">${ringSVG(gen==null?0:Math.min(100,gen),96)}<b style="font-size:${G.scale===20?15:18}px">${fmtG(gen)}</b></div>
+      <div class="gfig"><div class="ex-big">Moyenne générale</div><div class="sub">${avgs.length?`moyenne de ${avgs.length} matière${avgs.length>1?'s':''} notée${avgs.length>1?'s':''}`:'Aucune note pour l’instant'}</div>
+      <div class="chips" style="margin-top:8px"><button class="chip ${G.scale===100?'on':''}" data-sc="100">Sur 100</button><button class="chip ${G.scale===20?'on':''}" data-sc="20">Sur 20</button></div></div></div></div>
+    ${subs.length?`<div class="cards" style="margin-top:14px">${subs.map(x=>{const st=grStats(x);const done=st.W>0?Math.round(st.Wg/st.W*100):0;return `<a class="fcard ex-card" href="#/etudes/m-${x.id}" style="--c:${exColor(x.name)}">
+      <div class="fhead"><b>${esc(x.name)}</b><span class="gr-avg" style="color:${grColor(st.avg)}">${fmtG(st.avg)}</span></div>
+      <div class="bar"><i style="width:${done}%;background:var(--c)"></i></div>
+      <div class="fmeta"><span class="sub">${done}% évalué</span>${grNeedTxt(st)?`<span class="sub" style="margin-left:auto">${grNeedTxt(st)}</span>`:''}</div></a>`;}).join('')}</div>`
+      :`<div class="card soon" style="margin-top:14px"><b>Aucune matière dans cette session</b>Ajoute tes matières et leur grille de notes (ce qui compte et pour combien).</div>`}
+    ${G.sessions.length>1?`<div style="text-align:center;margin-top:18px"><button class="btn" data-rs>Renommer ou supprimer la session</button></div>`:''}</div>`;
+  $$('[data-s]',box).forEach(b=>b.onclick=()=>{G.current=b.dataset.s;save();v(box);});
+  $$('[data-sc]',box).forEach(b=>b.onclick=()=>{G.scale=+b.dataset.sc;save();v(box);});
+  $('[data-ns]',box).onclick=()=>editItem({title:'Nouvelle session',isNew:true,item:{id:uid(),name:sessName(addDays(new Date(),120))},fields:[{k:'name',label:'Nom',ph:'ex. Hiver 2027'}],
+    onSave:x=>{G.sessions.push(x);G.current=x.id;v(box);}});
+  const rs=$('[data-rs]',box);if(rs)rs.onclick=()=>{const cur=G.sessions.find(x=>x.id===G.current);editItem({title:'Session',item:{...cur},fields:[{k:'name',label:'Nom'}],
+    onSave:x=>{cur.name=x.name;v(box);},onDelete:()=>{G.subjects=G.subjects.filter(y=>y.session!==cur.id);G.sessions=G.sessions.filter(y=>y!==cur);G.current=null;grInit();v(box);}});};
+  $('[data-add]',box).onclick=()=>{const known=[...new Set([...(S.exams||[]),...(S.homework||[])].map(x=>x.subject).filter(Boolean))].filter(n=>!subs.some(y=>y.name.toLowerCase()===n.toLowerCase()));
+    editItem({title:'Nouvelle matière',isNew:true,item:{id:uid(),session:G.current,mode:'list',goal:'',cats:[],evals:[]},
+      fields:[{k:'name',label:'Matière',ph:known.length?'ex. '+known.slice(0,3).join(', '):'ex. Chimie'},{k:'mode',label:'Calcul',type:'select',options:['Liste simple','Catégories']}],
+      onSave:x=>{x.mode=x.mode==='Catégories'?'cats':'list';if(x.mode==='cats')x.cats=[{id:uid(),name:'Théorie',w:60},{id:uid(),name:'Laboratoire',w:40}];G.subjects.push(x);location.hash='#/etudes/m-'+x.id;}});};
+};
+function viewGrades(box,id){
+  const G=grInit();const sub=G.subjects.find(x=>x.id===id);if(!sub){location.hash='#/etudes/moyennes';return;}
+  sub.cats=sub.cats||[];sub.evals=sub.evals||[];const defMax=G.scale;
+  const draw=()=>{
+    const st=grStats(sub);const cats=sub.mode==='cats';
+    const sumC=sub.cats.reduce((a,c)=>a+num(c.w),0);
+    $('#gS',box).innerHTML=`<div class="gbig"><div class="gring">${ringSVG(st.avg==null?0:Math.min(100,st.avg),96)}<b style="font-size:${G.scale===20?15:18}px">${fmtG(st.avg)}</b></div>
+      <div class="gfig"><div class="ex-big">${st.avg==null?'Pas encore de note':'Moyenne actuelle'}</div>
+      <div class="sub">${st.W>0?`${Math.round(st.Wg/st.W*100)}% de la note évalué · ${(Math.round(st.earned*10)/10).toString().replace('.',',')} points acquis sur ${Math.round(st.W)}`:'Ajoute les évaluations du plan de cours'}</div>
+      ${grNeedTxt(st)?`<div class="gr-need">${grNeedTxt(st)}</div>`:''}
+      <label class="sub gr-goal">Note visée <input id="gGoal" inputmode="decimal" value="${esc(sub.goal===''||sub.goal==null?'':(G.scale===20?Math.round(num(sub.goal)/5*10)/10:sub.goal))}" placeholder="${G.scale===20?'ex. 15':'ex. 80'}" style="width:90px"> ${G.scale===20?'/20':'%'}</label></div></div>`;
+    $('#gC',box).innerHTML=cats?`<div class="cardhead"><div><h2>Catégories</h2><div class="sub">Poids dans la note finale${Math.round(sumC)!==100?` · <span style="color:var(--danger)">total ${Math.round(sumC)} % au lieu de 100 %</span>`:''}</div></div></div>
+      <div class="gr-rows">${sub.cats.map(c=>`<div class="gr-row" data-c="${c.id}"><input class="gr-n" value="${esc(c.name)}" placeholder="Nom"><label class="gr-w"><input value="${esc(c.w)}" inputmode="decimal"><span>%</span></label><button class="iconbtn" data-x>${ic('x')}</button></div>`).join('')}</div>
+      <button class="btn" id="gCa" style="margin-top:8px">${ic('plus')}Catégorie</button>`:'';
+    $('#gC',box).style.display=cats?'':'none';
+    const sumIn=c=>sub.evals.filter(e=>e.cat===c).reduce((a,e)=>a+num(e.w),0);
+    const sumAll=sub.evals.reduce((a,e)=>a+num(e.w),0);
+    const evRow=e=>{const p=grPct(e);return `<div class="gr-row gev" data-e="${e.id}"><input class="gr-n" value="${esc(e.name)}" placeholder="ex. Examen 1">
+      <label class="gr-w"><input data-w value="${esc(e.w)}" inputmode="decimal"><span>%</span></label>
+      <input class="gr-sc" data-sc value="${e.score===''||e.score==null?'':esc(e.score+(e.max!==defMax?'/'+e.max:''))}" placeholder="note" inputmode="decimal">
+      <span class="gr-p" style="color:${grColor(p)}">${p==null?'':fmtG(p)}</span><button class="iconbtn" data-x>${ic('x')}</button></div>`;};
+    $('#gE',box).innerHTML=`<div class="cardhead"><div><h2>Évaluations</h2><div class="sub">Poids ${cats?'dans sa catégorie':'dans la note finale'} · note sur ${defMax} ou « 34/40 »${!cats&&sub.evals.length&&Math.round(sumAll)!==100?` · <span style="color:var(--danger)">total ${Math.round(sumAll)} % au lieu de 100 %</span>`:''}</div></div></div>
+      ${cats?sub.cats.map(c=>`<div class="gr-cat"><div class="gr-ch"><b>${esc(c.name||'Sans nom')}</b><span class="sub">${esc(c.w)} % de la note${sub.evals.some(e=>e.cat===c.id)&&Math.round(sumIn(c.id))!==100?` · <span style="color:var(--danger)">total ${Math.round(sumIn(c.id))} % au lieu de 100 %</span>`:''}</span></div>
+        <div class="gr-rows">${sub.evals.filter(e=>e.cat===c.id).map(evRow).join('')}</div><button class="btn gr-add" data-ac="${c.id}">${ic('plus')}Évaluation</button></div>`).join('')
+        :`<div class="gr-rows">${sub.evals.map(evRow).join('')}</div><button class="btn gr-add" data-ac="">${ic('plus')}Évaluation</button>`}`;
+    // catégories
+    $$('#gC .gr-row',box).forEach(r=>{const c=sub.cats.find(x=>x.id===r.dataset.c);const [n,w]=$$('input',r);
+      n.onchange=()=>{c.name=n.value.trim();save();draw();};w.onchange=()=>{c.w=num(w.value);save();draw();};
+      $('[data-x]',r).onclick=()=>ask('Supprimer la catégorie ?','Ses évaluations seront aussi effacées.','Supprimer',()=>{sub.cats=sub.cats.filter(x=>x!==c);sub.evals=sub.evals.filter(e=>e.cat!==c.id);save();draw();});});
+    const ca=$('#gCa',box);if(ca)ca.onclick=()=>{sub.cats.push({id:uid(),name:'',w:0});save();draw();const l=$$('#gC .gr-n',box).pop();if(l)l.focus();};
+    // évaluations
+    $$('#gE .gr-row',box).forEach(r=>{const e=sub.evals.find(x=>x.id===r.dataset.e);
+      $('.gr-n',r).onchange=ev=>{e.name=ev.target.value.trim();save();};
+      $('[data-w]',r).onchange=ev=>{e.w=num(ev.target.value);save();draw();};
+      $('[data-sc]',r).onchange=ev=>{const g=grParse(ev.target.value,defMax);if(g){e.score=g.score;e.max=g.max;}else{e.score='';e.max=defMax;}save();draw();};
+      $('[data-x]',r).onclick=()=>{sub.evals=sub.evals.filter(x=>x!==e);save();draw();};});
+    $$('[data-ac]',box).forEach(b=>b.onclick=()=>{sub.evals.push({id:uid(),cat:b.dataset.ac||null,name:'',w:'',score:'',max:defMax});save();draw();
+      const rows=b.dataset.ac?$$(`[data-ac="${b.dataset.ac}"]`,box)[0].previousElementSibling:b.previousElementSibling;const l=rows&&$$('.gr-n',rows).pop();if(l)l.focus();});
+    const gi=$('#gGoal',box);gi.onchange=()=>{const v=gi.value.trim();sub.goal=v===''?'':(G.scale===20?num(v)*5:num(v));save();draw();};
+  };
+  box.innerHTML=`<div class="wrap page"><a class="btn" href="#/etudes/moyennes">${ic('left')}Moyennes</a>
+    <div class="card" style="margin-top:14px"><input class="ptin" id="gN" value="${esc(sub.name)}" placeholder="Matière">
+      <div class="chips" id="gM" style="margin-top:10px"><button class="chip ${sub.mode!=='cats'?'on':''}" data-v="list">Liste simple</button><button class="chip ${sub.mode==='cats'?'on':''}" data-v="cats">Catégories</button></div></div>
+    <div class="card" style="margin-top:14px" id="gS"></div>
+    <div class="card" style="margin-top:14px" id="gC"></div>
+    <div class="card" style="margin-top:14px" id="gE"></div>
+    <div style="text-align:center;margin-top:18px"><button class="btn danger" id="gDel">${ic('trash')}Supprimer la matière</button></div></div>`;
+  draw();
+  $('#gN',box).onchange=ev=>{sub.name=ev.target.value.trim()||sub.name;save();};
+  $$('#gM .chip',box).forEach(b=>b.onclick=()=>{if(sub.mode===b.dataset.v)return;sub.mode=b.dataset.v;
+    if(sub.mode==='cats'){if(!sub.cats.length)sub.cats=[{id:uid(),name:'Théorie',w:60},{id:uid(),name:'Laboratoire',w:40}];sub.evals.forEach(e=>{if(!sub.cats.some(c=>c.id===e.cat))e.cat=sub.cats[0].id;});}
+    save();$$('#gM .chip',box).forEach(c=>c.classList.toggle('on',c===b));draw();});
+  $('#gDel',box).onclick=()=>ask('Supprimer la matière ?','Ses notes seront effacées.','Supprimer',()=>{G.subjects=G.subjects.filter(x=>x!==sub);save();location.hash='#/etudes/moyennes';});
+}
 
 function ringSVG(pc,size){const r=size/2-7,C=2*Math.PI*r;return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" style="transform:rotate(-90deg)"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--s3)" stroke-width="9"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--ok)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc/100)}" style="transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1)"/></svg>`;}
 
