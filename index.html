@@ -122,6 +122,11 @@ main{padding:12px 40px 120px}
 [data-theme="clair"] .cal .dname.today b,[data-theme="creme"] .cal .dname.today b{color:#fff}
 .cal .scroll{overflow-y:auto;position:relative;border-radius:14px}
 .cal .scroll.fit{overflow:hidden}
+#shBar{float:right;margin-top:4px}
+.shbar{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:8px 14px;border-radius:999px;background:var(--s2);color:var(--tx2);border:0;cursor:pointer}
+.shbar:hover{color:var(--tx)}
+.shbar.on{background:color-mix(in srgb,var(--acc) 16%,var(--s1));color:var(--tx)}
+.shdot{width:8px;height:8px;border-radius:99px;background:#4fb27a}.shdot.err{background:#e06a6a}
 .cal .grid{display:grid;grid-template-columns:var(--gut) repeat(7,1fr);position:relative;height:calc(var(--hp) * 24)}
 .cal .hours{position:relative}
 .cal .hours span{position:absolute;right:8px;font-size:11px;color:var(--tx3);transform:translateY(-50%);font-variant-numeric:tabular-nums}
@@ -614,7 +619,7 @@ function defaultState(prenom,city){
 /* ---------- Stockage + synchronisation ---------- */
 let S=null, USER=null, SB=null, syncTimer=null, dirty=false, syncState='ok';
 const lsKey=()=>'gb-state-'+(USER?USER.id:'demo');
-function save(){S._ts=Date.now();try{localStorage.setItem(lsKey(),JSON.stringify(S));}catch(e){}dirty=true;queueSync();}
+function save(){S._ts=Date.now();try{localStorage.setItem(lsKey(),JSON.stringify(S));}catch(e){}dirty=true;queueSync();if(SH)shQueue();}
 function loadLocal(){try{return JSON.parse(localStorage.getItem(lsKey())||'null');}catch(e){return null;}}
 function queueSync(){if(!SB||!USER)return;clearTimeout(syncTimer);syncTimer=setTimeout(push,1200);}
 let pulledOk=false, syncErr='', lastSync=0;
@@ -638,7 +643,7 @@ async function pull(force){
     const first=!pulledOk; pulledOk=true;
     if(first&&data&&data.data&&hasContent(S)&&!hasContent(data.data)){dirty=true;push();return false;}
     if(data&&data.data&&((data.data._ts||0)>(S._ts||0)||(first&&!hasContent(S)&&hasContent(data.data)))){
-      backupLocal();S=migrate(data.data);dirty=false;localStorage.setItem(lsKey(),JSON.stringify(S));return true;}
+      backupLocal();S=migrate(data.data);if(SH)bizSet(S,SH.base);dirty=false;localStorage.setItem(lsKey(),JSON.stringify(S));return true;}
     if(!data||(first&&dirty)){push();}
   }catch(e){console.warn('pull',e);syncState='err';syncErr=errMsg(e);}
   return false;
@@ -649,9 +654,117 @@ function migrate(s){const d=defaultState();for(const k in d)if(s[k]===undefined)
   for(const k of ['ideas','clients','fin','videos','tools'])s.biz[k]=s.biz[k]||[];for(const k of ['weights','recipes'])s.health[k]=s.health[k]||[];s.health.meals=s.health.meals||{};
   for(const x of s.projects||[])if(x.area==='business'&&x.status==='Idée')x.status='En cours';
   if((s.v||1)<2){for(const x of [...s.templates,...s.events])if(/givre/i.test(x.name||x.title||'')&&!x.link)x.link=GIVRE_URL;s.v=2;}return s;}
-document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&USER&&!DEMO){if(await pull())render();}
-  else if(document.visibilityState==='hidden'&&dirty){clearTimeout(syncTimer);push();}});
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&USER&&!DEMO){const a=await pull(),b=await shPull();if(a||b)render();}
+  else if(document.visibilityState==='hidden'){if(dirty){clearTimeout(syncTimer);push();}if(SH){clearTimeout(shTimer);shPush();}}});
 setInterval(async()=>{if(USER&&!DEMO&&document.visibilityState==='visible'&&!dirty&&!$('.scrim')&&!document.activeElement.matches('input,textarea')){if(await pull())render();}},60000);
+
+
+/* ---------- Business partagé (gb_shared) ---------- */
+/* La page Business (idées, projets business, vidéos, outils, apprentissages business) peut être commune à plusieurs comptes.
+   Fusion à 3 voies par élément : base = dernière version commune connue. */
+let SH=null, shErr='', shBusy=false, shTimer=null, shMembers=[];
+const shKey=()=>'gb-share-'+(USER?USER.id:'demo');
+const clone=x=>JSON.parse(JSON.stringify(x));
+const SH_LISTS=['ideas','videos','tools','projects','learn'];
+function bizGet(s){return {ideas:s.biz.ideas||[],videos:s.biz.videos||[],tools:s.biz.tools||[],projects:(s.projects||[]).filter(prjBiz),learn:(s.learn||[]).filter(x=>x.section==='business')};}
+function bizSet(s,b){b=clone(b);s.biz.ideas=b.ideas||[];s.biz.videos=b.videos||[];s.biz.tools=b.tools||[];s.biz.toolsInit=1;
+  s.projects=[...(s.projects||[]).filter(x=>!prjBiz(x)),...(b.projects||[])];
+  s.learn=[...(s.learn||[]).filter(x=>x.section!=='business'),...(b.learn||[])];}
+const bizHas=b=>SH_LISTS.some(k=>(b[k]||[]).length);
+function merge3(base,loc,rem){
+  const out={};
+  for(const k of SH_LISTS){
+    const B=new Map((base[k]||[]).map(x=>[x.id,JSON.stringify(x)])),L=new Map((loc[k]||[]).map(x=>[x.id,x])),R=new Map((rem[k]||[]).map(x=>[x.id,x]));
+    const pick=id=>{const b=B.get(id),l=L.get(id),r=R.get(id);
+      if(b===undefined)return r||l;                       // nouvel élément
+      const ls=l&&JSON.stringify(l),rs=r&&JSON.stringify(r);
+      if(!l)return rs!==b?r:null;                         // effacé chez moi
+      if(!r)return ls!==b?l:null;                         // effacé par l'autre
+      return (ls!==b&&rs===b)?l:r;};                      // modifié : le dernier envoyé gagne si les deux ont changé
+    const res=[],seen=new Set();
+    for(const x of rem[k]||[]){seen.add(x.id);const v=pick(x.id);if(v)res.push(v);}
+    for(const x of loc[k]||[])if(!seen.has(x.id)){const v=pick(x.id);if(v)res.push(v);}
+    out[k]=res;}
+  return out;}
+function shStore(){try{if(SH)localStorage.setItem(shKey(),JSON.stringify(SH));else localStorage.removeItem(shKey());}catch(e){}}
+function shLoad(){try{SH=JSON.parse(localStorage.getItem(shKey())||'null');}catch(e){SH=null;}}
+function saveQuiet(){try{localStorage.setItem(lsKey(),JSON.stringify(S));}catch(e){}}
+/* Lit l'espace commun. Renvoie true si les données affichées ont changé. */
+async function shPull(){
+  if(!SB||!USER||DEMO||shBusy)return false;
+  shBusy=true;
+  try{
+    const {data,error}=await SB.from('gb_shared').select('id,data,updated_at').eq('kind','business').limit(1);
+    if(error)throw error; shErr='';
+    const row=data&&data[0];
+    if(!row){if(SH||S.bizShared){SH=null;S.bizShared=0;shStore();save();return true;}return false;}
+    if(!SH||SH.id!==row.id){ // on découvre l'espace commun sur cet appareil
+      if(S.bizShared!==row.id&&bizHas(bizGet(S))&&JSON.stringify(bizGet(S))!==JSON.stringify(row.data))S.bizSolo={at:Date.now(),data:clone(bizGet(S))};
+      S.bizShared=row.id;SH={id:row.id,ts:row.updated_at,base:row.data};bizSet(S,row.data);shStore();save();shMembersLoad();return true;}
+    if(row.updated_at===SH.ts)return false;
+    const loc=bizGet(S),before=JSON.stringify(loc);
+    const m=merge3(SH.base,loc,row.data);
+    SH.base=row.data;SH.ts=row.updated_at;shStore();
+    bizSet(S,m);saveQuiet();
+    if(JSON.stringify(m)!==JSON.stringify(row.data))shQueue();
+    return JSON.stringify(bizGet(S))!==before;
+  }catch(e){console.warn('share',e);shErr=errMsg(e);return false;}
+  finally{shBusy=false;}
+}
+async function shPush(){
+  if(!SB||!SH||DEMO)return;
+  if(shBusy){shQueue();return;}
+  for(let i=0;i<3;i++){
+    const loc=bizGet(S),ls=JSON.stringify(loc);
+    if(ls===JSON.stringify(SH.base))return;
+    shBusy=true;
+    try{const {data,error}=await SB.from('gb_shared').update({data:loc,updated_at:new Date().toISOString()}).eq('id',SH.id).eq('updated_at',SH.ts).select('updated_at');
+      if(error)throw error; shErr='';
+      if(data&&data.length){SH.base=JSON.parse(ls);SH.ts=data[0].updated_at;shStore();return;}
+    }catch(e){console.warn('share push',e);shErr=errMsg(e);return;}
+    finally{shBusy=false;}
+    if(await shPull()&&route.startsWith('business'))render(); // quelqu'un a écrit entre-temps : on fusionne puis on réessaie
+  }
+}
+function shQueue(){if(!SH)return;clearTimeout(shTimer);shTimer=setTimeout(shPush,1500);}
+async function shMembersLoad(){if(!SH||!SB)return;try{const {data}=await SB.rpc('gb_shared_members',{p_id:SH.id});shMembers=(data||[]);if(route.startsWith('business')&&!$('.scrim'))render();}catch(e){}}
+const shIdle=()=>!$('.scrim')&&!document.activeElement.matches('input,textarea');
+setInterval(async()=>{if(USER&&!DEMO&&document.visibilityState==='visible'&&shIdle()&&(SH||route.startsWith('business'))){if(await shPull()&&route.startsWith('business'))render();}},15000);
+function shareBar(box){
+  const others=shMembers.filter(x=>x!==(USER&&USER.user_metadata&&USER.user_metadata.pseudo));
+  box.innerHTML=SH?`<button class="shbar on" id="shB"><span class="shdot ${shErr?'err':''}"></span>Partagé avec <b>${esc(others.join(', ')||'…')}</b></button>`
+    :`<button class="shbar" id="shB">Partager</button>`;
+  $('#shB',box).onclick=shareModal;
+}
+function shareModal(){
+  if(DEMO){toast('Le partage marche seulement avec un compte');return;}
+  if(SH){
+    const others=shMembers.filter(x=>x!==(USER.user_metadata||{}).pseudo);
+    modal(`<h2>Business partagé</h2>
+      <p class="hint" style="font-size:15px">Idées, projets, vidéos, outils et apprentissages de Business sont communs avec <b>${esc(others.join(', ')||'…')}</b>. Le reste de Planéo reste privé.</p>
+      ${shErr?`<p class="hint" style="color:var(--danger)">Dernière erreur ${esc(shErr)}</p>`:''}
+      <div class="field"><label>Ajouter quelqu'un</label><input id="shP" placeholder="Son pseudo" autocomplete="off"></div><div class="err" id="shE"></div>
+      <div class="mfoot"><button class="btn danger" data-leave>Arrêter le partage</button><button class="btn" data-x>Fermer</button><button class="btn pri" data-ok>Ajouter</button></div>`,
+    (m,close)=>{$('[data-x]',m).onclick=close;
+      $('[data-ok]',m).onclick=()=>shInvite($('#shP',m).value,$('#shE',m),close);
+      $('[data-leave]',m).onclick=()=>{close();ask('Arrêter le partage ?','Tu gardes une copie de tout ce qui est dans Business aujourd’hui. Les changements ne seront plus communs.','Arrêter',async()=>{
+        const {error}=await SB.rpc('gb_leave_shared',{p_id:SH.id});if(error){toast('Échec : '+errMsg(error));return;}
+        SH=null;S.bizShared=0;shStore();save();toast('Partage arrêté');render();});};});
+    return;}
+  modal(`<h2>Partager Business</h2>
+    <p class="hint" style="font-size:15px">Idées, projets, vidéos, outils et apprentissages de Business deviennent communs. Vous voyez et modifiez les mêmes. Le reste de Planéo reste privé.</p>
+    <div class="field"><label>Pseudo de la personne</label><input id="shP" placeholder="ex. antton" autocomplete="off"></div><div class="err" id="shE"></div>
+    <div class="mfoot"><button class="btn" data-x>Annuler</button><button class="btn pri" data-ok>Partager</button></div>`,
+  (m,close)=>{$('[data-x]',m).onclick=close;$('[data-ok]',m).onclick=()=>shInvite($('#shP',m).value,$('#shE',m),close);
+    $('#shP',m).onkeydown=e=>{if(e.key==='Enter')$('[data-ok]',m).click();};});
+}
+async function shInvite(p,E,close){
+  p=String(p||'').trim().toLowerCase();E.textContent='';if(!p){E.textContent='Écris son pseudo';return;}
+  const {data,error}=await SB.rpc('gb_share_business',{p_pseudo:p,p_data:bizGet(S)});
+  if(error){const m=errMsg(error);E.textContent=/gb_share_business|schema cache|PGRST202/.test(m)?'Le partage n’est pas encore activé dans Supabase (script planeo-partage.sql).':m;return;}
+  if(!SH){S.bizShared=data;saveQuiet();}
+  close();await shPull();await shMembersLoad();toast('Business partagé avec '+p);render();
+}
 
 /* ---------- Thème ---------- */
 let route='home';
@@ -772,7 +885,8 @@ async function startApp(user,init){
     S._ts=0;}
   S=migrate(S);
   if(init){S.profile.prenom=init.prenom||S.profile.prenom;if(init.city)S.profile.city=init.city;S._ts=Date.now();localStorage.setItem(lsKey(),JSON.stringify(S));}
-  if(!DEMO){await pull(true);if(init)push();if(!pulledOk)setTimeout(()=>toast('Pas synchronisé : '+syncErr),400);}
+  if(!DEMO){shLoad();await pull(true);if(init)push();if(!pulledOk)setTimeout(()=>toast('Pas synchronisé : '+syncErr),400);
+    shPull().then(ch=>{if(SH)shMembersLoad();if(ch&&route.startsWith('business'))render();});}
   shell();route=(location.hash.slice(2)||'home');render();
 }
 window.addEventListener('hashchange',()=>{if(!S)return;route=location.hash.slice(2)||'home';render();window.scrollTo(0,0);});
@@ -1275,10 +1389,11 @@ function renderSection(m,p,sub){
   const subs=p.subs?[...p.subs,'Apprentissages']:null;
   const cur=sub||(subs?slug(subs[0]):'');
   const later=p.id==='progres';
-  m.innerHTML=`<h1 class="ptitle">${p.name}</h1>
+  m.innerHTML=`<h1 class="ptitle">${p.name}${p.id==='business'?'<span id="shBar"></span>':''}</h1>
     ${subs?`<nav class="subnav">${subs.map(x=>`<a href="#/${p.id}/${slug(x)}" class="${slug(x)===cur||((cur.startsWith('p-')&&x==='Projets')||(cur.startsWith('o-')&&x==='Objectifs'))||(cur.startsWith('a-')&&x==='Apprentissages')?'on':''}">${x}</a>`).join('')}</nav>`:''}
     <div id="sv"></div>`;
   const box=$('#sv');
+  if(p.id==='business')shareBar($('#shBar'));
   if((p.id==='perso'||p.id==='business')&&cur.startsWith('p-'))return viewProject(box,cur.slice(2));
   if(p.id==='perso'&&cur.startsWith('o-'))return viewGoal(box,cur.slice(2));
   if(cur.startsWith('a-')&&p.id!=='progres')return viewLearnItem(box,p,cur.slice(2));
@@ -1322,7 +1437,7 @@ function renderSettings(m){
   const sy=$('#sSync');if(sy)sy.onclick=async()=>{sy.disabled=true;sy.textContent='…';const ch=await pull(true);if(pulledOk&&dirty)await push();toast(syncState==='ok'?(ch?'Données récupérées depuis le compte':'Synchronisé'):'Échec : '+syncErr);render();};
   const bk=$('#sBk');if(bk)bk.onclick=()=>ask('Récupérer la sauvegarde ?','Les données de cet appareil d’avant la synchro remplacent les données actuelles, puis sont envoyées sur ton compte.','Récupérer',()=>{const b=JSON.parse(localStorage.getItem(bkKey()));S=migrate(b.S);save();toast('Sauvegarde récupérée');render();},false);
   const o=$('#sOut');if(o)o.onclick=()=>ask('Se déconnecter ?','Tes données restent en ligne. Tu pourras te reconnecter avec ton pseudo.','Se déconnecter',async()=>{
-    clearTimeout(syncTimer);if(dirty)await push();await sb().auth.signOut();localStorage.removeItem(lsKey());S=null;USER=null;location.hash='';renderAuth();});
+    clearTimeout(syncTimer);if(dirty)await push();if(SH){clearTimeout(shTimer);await shPush();}SH=null;shMembers=[];await sb().auth.signOut();localStorage.removeItem(lsKey());S=null;USER=null;location.hash='';renderAuth();});
 }
 
 /* =====================================================================
