@@ -9,8 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Planéo">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png?v=3">
+<link rel="icon" type="image/svg+xml" href="logo.svg?v=3">
+<link rel="icon" type="image/png" href="icon-192.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -129,7 +130,10 @@ main{padding:12px 40px 120px}
 .ev{position:absolute;left:2px;right:3px;border-radius:8px;padding:4px 6px 4px 9px;overflow:hidden;background:color-mix(in srgb,var(--c) var(--mix),var(--s1));color:var(--tx);font-size:12px;line-height:1.25;cursor:pointer;transition:box-shadow .15s,filter .15s;user-select:none;-webkit-user-select:none;touch-action:none}
 .ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3.5px;background:var(--c)}
 .ev:hover{filter:brightness(1.08)}
-.ev .t{font-weight:600;hyphens:auto;-webkit-hyphens:auto;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.evl{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:7px;background:color-mix(in srgb,var(--c) 45%,var(--s1));color:var(--tx);font-size:13px;font-weight:700;display:grid;place-items:center;z-index:2}
+.evl:hover{filter:brightness(1.2)}
+.ev.short .evl{width:18px;height:18px;top:1px;font-size:11px}
+.ev .t{padding-right:20px;font-weight:600;hyphens:auto;-webkit-hyphens:auto;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ev .m{color:var(--tx2);font-size:11px;margin-top:1px;font-variant-numeric:tabular-nums}
 .ev.short{padding-top:1px;padding-bottom:1px}
 .ev.short .t{-webkit-line-clamp:1;font-size:11px}
@@ -535,9 +539,14 @@ const PAGES=[
 const PAGE_NAMES={plan:'Planification',reglages:'Réglages'};
 const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const GIVRE_URL='https://clercmilo1-commits.github.io/givre/';
-function linkTargets(){const out=[];for(const p of PAGES){out.push({v:'#/'+p.id,l:p.name});for(const x of (p.subs||[]))out.push({v:`#/${p.id}/${slug(x)}`,l:`${p.name} › ${x}`});}out.push({v:GIVRE_URL,l:'Givre'});return out;}
+function linkTargets(){const out=[];for(const p of PAGES){out.push({v:'#/'+p.id,l:p.name});for(const x of (p.subs||[]))out.push({v:`#/${p.id}/${slug(x)}`,l:`${p.name} › ${x}`});}
+  if(S){for(const x of S.projects||[])out.push({v:(x.area==='business'?'#/business/p-':'#/perso/p-')+x.id,l:'Projet › '+(x.title||'Sans titre')});
+    for(const x of S.goals||[])out.push({v:'#/perso/o-'+x.id,l:'Objectif › '+(x.title||'')});
+    for(const x of S.learn||[])out.push({v:`#/${x.section}/a-${x.id}`,l:'Apprentissage › '+(x.title||'')});}
+  out.push({v:GIVRE_URL,l:'Givre'});return out;}
 function linkLabel(v){if(!v)return '';const t=linkTargets().find(x=>x.v===v);return t?t.l:v.replace(/^https?:\/\//,'').slice(0,40);}
-function openLink(v){if(!v)return;if(v.startsWith('#'))location.hash=v;else window.open(v,'_blank','noopener');}
+function openLink(v){if(!v)return;v=String(v).trim();if(v.startsWith('#/projets'))v='#/perso/'+(v.split('/')[2]&&v.split('/')[2].startsWith('p-')?v.split('/')[2]:'projets');
+  if(v.startsWith('#')){location.hash=v;return;}if(!/^https?:\/\//i.test(v))v='https://'+v;window.open(v,'_blank','noopener');}
 PAGES.forEach(p=>PAGE_NAMES[p.id]=p.name);
 
 /* ---------- Couleurs ---------- */
@@ -679,7 +688,7 @@ const mailOf=p=>`${p}@${MAIL_DOMAIN}`;
 function renderAuth(mode='login'){
   document.documentElement.dataset.theme='sombre';
   $('#app').innerHTML=`<div class="auth"><div class="box">
-    <div class="logo"><img src="icon-192.png" alt=""><b>Planéo</b></div>
+    <div class="logo"><img src="icon-192.png?v=3" alt=""><b>Planéo</b></div>
     <div class="seg" style="margin-bottom:18px"><button data-m="login" class="${mode==='login'?'on':''}">Se connecter</button><button data-m="signup" class="${mode==='signup'?'on':''}">Créer un compte</button></div>
     <div class="field"><label>Pseudo</label><input id="aP" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ex. milo"></div>
     <div class="field"><label>Mot de passe</label><input id="aW" type="password" autocomplete="${mode==='login'?'current-password':'new-password'}" placeholder="6 caractères minimum"></div>
@@ -770,7 +779,7 @@ async function boot(){
 function shell(){
   $('#app').innerHTML=`
   <header id="top"><div class="in">
-    <a class="brand" href="#/home" style="color:inherit;text-decoration:none"><img src="icon-192.png" alt="">Planéo</a>
+    <a class="brand" href="#/home" style="color:inherit;text-decoration:none"><img src="icon-192.png?v=3" alt="">Planéo</a>
     <nav class="nav">${PAGES.map(p=>`<a href="#/${p.id}" data-r="${p.id}">${p.name}</a>`).join('')}</nav>
     <div class="right"><button class="iconbtn" id="themeBtn" data-pop title="Thème">${ic('moon')}</button>
     <a class="iconbtn" href="#/reglages" title="Réglages">${ic('gear')}</a></div>
@@ -957,8 +966,9 @@ function weekGrid(host,ws,opt){
       el.style.setProperty('--c',colorOf(e));
       el.style.top=(e.start/60*hp+1)+'px';el.style.height=Math.max(16,(e.end-e.start)/60*hp-2)+'px';
       const w=100/e._n;el.style.left=`calc(${e._lane*w}% + 2px)`;el.style.width=`calc(${w}% - 5px)`;el.style.right='auto';
-      el.innerHTML=`<div class="t">${e.link?'↗ ':''}${esc(e.title||(catOf(e.cat)||{}).name||'Sans titre')}</div><div class="m">${fmtT(e.start)} – ${fmtT(e.end)}</div>${opt.planning?'<div class="rz"></div>':''}`;
+      el.innerHTML=`${e.link?`<button class="evl" title="Ouvrir ${esc(linkLabel(e.link))}">↗</button>`:''}<div class="t">${esc(e.title||(catOf(e.cat)||{}).name||'Sans titre')}</div><div class="m">${fmtT(e.start)} – ${fmtT(e.end)}</div>${opt.planning?'<div class="rz"></div>':''}`;
       col.appendChild(el);
+      const lb=$('.evl',el);if(lb){lb.addEventListener('pointerdown',ev=>ev.stopPropagation());lb.onclick=ev=>{ev.stopPropagation();openLink(e.link);};}
       if(opt.planning)bindDrag(el,e,host,hp,opt);
       else el.onclick=ev=>{ev.stopPropagation();eventCard(el,e);};
     }
@@ -1480,6 +1490,7 @@ VIEWS['business/videos']=function v(box){
 };
 
 /* ---------- Business : outils (liens vers les artefacts) ---------- */
+const TOOL_ICONS=['🧰','📱','💬','📞','✉️','📊','📈','🌐','🎬','📸','🛒','💰','🤖','📝','📅','🎯','🧠','⚡'];
 VIEWS['business/outils']=function v(box){
   if(!S.biz.toolsInit){S.biz.toolsInit=1;
     if(spIsMilo()&&!S.biz.tools.length)S.biz.tools.push(
@@ -1488,11 +1499,11 @@ VIEWS['business/outils']=function v(box){
     save();}
   box.innerHTML=`<div class="wrap"><div class="ptool"><span class="sub">Tes outils de prospection, en un clic</span><button class="btn pri" data-add>${ic('plus')}Ajouter un outil</button></div>
     ${S.biz.tools.length?`<div class="cards">${S.biz.tools.map(t=>`<a class="fcard bz-tool" href="${esc(t.url)}" target="_blank" rel="noopener" data-id="${t.id}">
-      <div class="fhead"><span class="emo">🧰</span><b>${esc(t.name)}</b><button class="iconbtn" data-ed title="Modifier">${ic('edit')}</button></div>
+      <div class="fhead"><span class="emo">${esc(t.icon||'🧰')}</span><b>${esc(t.name)}</b><button class="iconbtn" data-ed title="Modifier">${ic('edit')}</button></div>
       ${t.desc?`<p>${esc(t.desc)}</p>`:''}<div class="fmeta"><span class="sub">Ouvrir ↗</span></div></a>`).join('')}</div>`
       :'<div class="card soon"><b>Aucun outil</b>Ajoute le lien de tes artefacts (prospects, envois de messages…) pour les ouvrir d’ici.</div>'}</div>`;
   const ed=t=>editItem({title:t?'Outil':'Nouvel outil',isNew:!t,item:t?{...t}:{id:uid(),at:Date.now()},
-    fields:[{k:'name',label:'Nom',ph:'ex. Envois SMS artisans'},{k:'url',label:'Lien',ph:'https://claude.ai/artifact/…'},{k:'desc',label:'À quoi il sert',type:'textarea',rows:3}],
+    fields:[{k:'name',label:'Nom',ph:'ex. Envois SMS artisans'},{k:'icon',label:'Icône',type:'select',options:TOOL_ICONS,def:'🧰'},{k:'url',label:'Lien',ph:'https://claude.ai/artifact/…'},{k:'desc',label:'À quoi il sert',type:'textarea',rows:3}],
     onSave:x=>{if(x.url&&!/^https?:\/\//i.test(x.url))x.url='https://'+x.url;const i=S.biz.tools.findIndex(y=>y.id===x.id);if(i>=0)S.biz.tools[i]=x;else S.biz.tools.push(x);v(box);},
     onDelete:x=>{S.biz.tools=S.biz.tools.filter(y=>y.id!==x.id);v(box);}});
   $('[data-add]',box).onclick=()=>ed(null);
