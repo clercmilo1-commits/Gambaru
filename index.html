@@ -167,7 +167,9 @@ main{padding:12px 40px 120px}
 .rc-ex{background:var(--c,#e06a6a);color:#fff;font-weight:600}
 .rc-leg{display:flex;gap:16px;margin-top:10px}.rc-leg span{display:flex;align-items:center;gap:6px}.rc-leg i{width:14px;height:10px;padding:0;border-radius:3px;--c:var(--acc)}
 @media(max-width:860px){.ex-two{grid-template-columns:1fr}.rc-d{min-height:52px;padding:3px}.rc-s,.rc-ex{font-size:0;height:6px;padding:0}.rc-leg i{height:6px}}
-#shBar{float:right;margin-top:4px}
+h1.ptitle{position:relative}
+#shBar{position:absolute;right:10px;top:50%;transform:translateY(-50%);line-height:1}
+@media(max-width:860px){#shBar{position:static;transform:none;display:flex;justify-content:center;margin-top:10px}}
 .shbar{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:8px 14px;border-radius:999px;background:var(--s2);color:var(--tx2);border:0;cursor:pointer}
 .shbar:hover{color:var(--tx)}
 .shbar.on{background:color-mix(in srgb,var(--acc) 16%,var(--s1));color:var(--tx)}
