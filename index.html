@@ -167,7 +167,9 @@ main{padding:12px 40px 120px}
 .rc-ex{background:var(--c,#e06a6a);color:#fff;font-weight:600}
 .rc-leg{display:flex;gap:16px;margin-top:10px}.rc-leg span{display:flex;align-items:center;gap:6px}.rc-leg i{width:14px;height:10px;padding:0;border-radius:3px;--c:var(--acc)}
 @media(max-width:860px){.ex-two{grid-template-columns:1fr}.rc-d{min-height:52px;padding:3px}.rc-s,.rc-ex{font-size:0;height:6px;padding:0}.rc-leg i{height:6px}}
-#shBar{float:right;margin-top:4px}
+h1.ptitle{position:relative}
+#shBar{position:absolute;right:10px;top:50%;transform:translateY(-50%);line-height:1}
+@media(max-width:860px){#shBar{position:static;transform:none;display:flex;justify-content:center;margin-top:10px}}
 .shbar{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:8px 14px;border-radius:999px;background:var(--s2);color:var(--tx2);border:0;cursor:pointer}
 .shbar:hover{color:var(--tx)}
 .shbar.on{background:color-mix(in srgb,var(--acc) 16%,var(--s1));color:var(--tx)}
@@ -595,7 +597,7 @@ const PAGES=[
  {id:'etudes',name:'Études',icon:'etudes',subs:['Cours','Devoirs','Révisions','Moyennes']},
  {id:'business',name:'Business',icon:'business',subs:['Idées','Projets','Vidéos','Outils']},
  {id:'sante',name:'Santé',icon:'sante',subs:['Sport','Nutrition','Recettes','Poids']},
- {id:'perso',name:'Perso',icon:'perso',subs:['Projets','Objectifs','Habitudes','Bucket list']},
+ {id:'perso',name:'Perso',icon:'perso',subs:['Objectifs','Habitudes','Bucket list']},
  {id:'notes',name:'Notes',icon:'notes'},
  {id:'progres',name:'Progrès',icon:'progres',subs:['Études','Santé','Business']},
 ];
@@ -603,12 +605,12 @@ const PAGE_NAMES={plan:'Planification',reglages:'Réglages'};
 const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const GIVRE_URL='https://clercmilo1-commits.github.io/givre/';
 function linkTargets(){const out=[];for(const p of PAGES){out.push({v:'#/'+p.id,l:p.name});for(const x of (p.subs||[]))out.push({v:`#/${p.id}/${slug(x)}`,l:`${p.name} › ${x}`});}
-  if(S){for(const x of S.projects||[])out.push({v:(x.area==='business'?'#/business/p-':'#/perso/p-')+x.id,l:'Projet › '+(x.title||'Sans titre')});
+  if(S){for(const x of (S.projects||[]).filter(prjBiz))out.push({v:'#/business/p-'+x.id,l:'Projet › '+(x.title||'Sans titre')});
     for(const x of S.goals||[])out.push({v:'#/perso/o-'+x.id,l:'Objectif › '+(x.title||'')});
     for(const x of S.learn||[])out.push({v:`#/${x.section}/a-${x.id}`,l:'Apprentissage › '+(x.title||'')});}
   out.push({v:GIVRE_URL,l:'Givre'});return out;}
 function linkLabel(v){if(!v)return '';const t=linkTargets().find(x=>x.v===v);return t?t.l:v.replace(/^https?:\/\//,'').slice(0,40);}
-function openLink(v){if(!v)return;v=String(v).trim();if(v.startsWith('#/projets'))v='#/perso/'+(v.split('/')[2]&&v.split('/')[2].startsWith('p-')?v.split('/')[2]:'projets');
+function openLink(v){if(!v)return;v=String(v).trim();if(v.startsWith('#/projets'))v='#/perso/'+(v.split('/')[2]&&v.split('/')[2].startsWith('p-')?'o-'+v.split('/')[2].slice(2):'objectifs');if(v.startsWith('#/perso/p-'))v='#/perso/o-'+v.slice(10);
   if(v.startsWith('#')){location.hash=v;return;}if(!/^https?:\/\//i.test(v))v='https://'+v;
   /* Sur iPhone, un lien ne peut pas ouvrir une appli installée sur l'écran d'accueil : il ouvrirait Givre dans le navigateur, avec un compte vide. */
   if(/\/givre\/?/i.test(v)&&isIOS()){modal(`<h2>Ouvre Givre depuis ton écran d’accueil</h2><p class="hint" style="font-size:15px">Sur iPhone, un lien ne peut pas ouvrir l’appli Givre installée. Il ouvrirait Givre dans le navigateur, avec un compte vide séparé de ton vrai compte.</p><div class="mfoot"><span class="sp"></span><button class="btn pri" data-x>Compris</button></div>`,(m,close)=>{$('[data-x]',m).onclick=close;});return;}
@@ -647,7 +649,7 @@ function defaultState(prenom,city){
     {id:'perso',name:'Perso',color:COLORS[3]},
     {id:'givre',name:'Givre',color:COLORS[5]},
   ];
-  return {v:2,_ts:0,
+  return {v:3,_ts:0,
     profile:{prenom:prenom||'',city:city||null},
     theme:{global:'sombre',pages:{}},
     quotes:['Concentre-toi sur ce que tu peux contrôler.','Fais-le même sans motivation.','Une petite victoire aujourd’hui vaut mieux qu’un grand plan demain.','La discipline, c’est choisir ce que tu veux le plus plutôt que ce que tu veux maintenant.','Range ton téléphone et commence.'],
@@ -705,7 +707,17 @@ function migrate(s){const d=defaultState();for(const k in d)if(s[k]===undefined)
   for(const x of s.learn||[])if(x.section==='projets')x.section='perso';
   for(const k of ['ideas','clients','fin','videos','tools'])s.biz[k]=s.biz[k]||[];for(const k of ['weights','recipes'])s.health[k]=s.health[k]||[];s.health.meals=s.health.meals||{};
   for(const x of s.projects||[])if(x.area==='business'&&x.status==='Idée')x.status='En cours';
-  if((s.v||1)<2){for(const x of [...s.templates,...s.events])if(/givre/i.test(x.name||x.title||'')&&!x.link)x.link=GIVRE_URL;s.v=2;}return s;}
+  if((s.v||1)<2){for(const x of [...s.templates,...s.events])if(/givre/i.test(x.name||x.title||'')&&!x.link)x.link=GIVRE_URL;s.v=2;}
+  if(s.v<3){ // Perso : les projets deviennent des objectifs (même id, tâches = étapes, contenu gardé)
+    s.goals=s.goals||[];const keep=[];
+    for(const x of s.projects||[]){if(x.area==='business'){keep.push(x);continue;}
+      const blocks=x.blocks||toBlocks(x.desc,x.notes);
+      s.goals.push({id:x.id,at:x.at||Date.now(),title:x.title||'Sans titre',cat:'Perso',current:0,target:'',unit:'',deadline:x.deadline||'',
+        steps:(x.todos||[]).map(t=>({id:t.id||uid(),text:t.text,done:!!t.done})),blocks,done:x.status==='Terminé',fromProject:1});}
+    s.projects=keep;
+    for(const e of [...(s.events||[]),...(s.templates||[])])if(e.link&&/^#\/perso\/p-/.test(e.link))e.link=e.link.replace('#/perso/p-','#/perso/o-');
+    s.v=3;}
+  return s;}
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&USER&&!DEMO){const a=await pull(),b=await shPull();if(a||b)render();}
   else if(document.visibilityState==='hidden'){if(dirty){clearTimeout(syncTimer);push();}if(SH){clearTimeout(shTimer);shPush();}}});
 setInterval(async()=>{if(USER&&!DEMO&&document.visibilityState==='visible'&&!dirty&&!$('.scrim')&&!document.activeElement.matches('input,textarea')){if(await pull())render();}},60000);
@@ -989,7 +1001,9 @@ let quoteTimer=null,clockTimer=null;
 function render(){
   clearInterval(quoteTimer);clearInterval(clockTimer);closePop();
   applyTheme();
-  if(route.split('/')[0]==='projets'){const sp=route.split('/')[1]||'';location.replace('#/perso/'+(sp.startsWith('p-')?sp:'projets'));return;}
+  if(route.split('/')[0]==='projets'){const sp=route.split('/')[1]||'';location.replace('#/perso/'+(sp.startsWith('p-')?'o-'+sp.slice(2):'objectifs'));return;}
+  if(route==='perso/projets'){location.replace('#/perso/objectifs');return;}
+  if(route.startsWith('perso/p-')){location.replace('#/perso/o-'+route.slice(8));return;}
   const base=route.split('/')[0];const navId=base==='plan'?'home':base;
   $$('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===navId));
   $('#themeBtn').innerHTML=ic(themeFor(route)==='sombre'?'moon':'sun');
@@ -1454,7 +1468,7 @@ function renderSection(m,p,sub){
     <div id="sv"></div>`;
   const box=$('#sv');
   if(p.id==='business')shareBar($('#shBar'));
-  if((p.id==='perso'||p.id==='business')&&cur.startsWith('p-'))return viewProject(box,cur.slice(2));
+  if(p.id==='business'&&cur.startsWith('p-'))return viewProject(box,cur.slice(2));
   if(p.id==='perso'&&cur.startsWith('o-'))return viewGoal(box,cur.slice(2));
   if(p.id==='etudes'&&cur.startsWith('r-'))return viewExam(box,cur.slice(2));
   if(p.id==='etudes'&&cur.startsWith('m-'))return viewGrades(box,cur.slice(2));
